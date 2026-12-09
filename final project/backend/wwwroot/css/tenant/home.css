@@ -1,0 +1,160 @@
+/* Shared interior styles are imported before the theme and layout layers. */
+@import url('../shared/interior.css');
+.market-width-full {
+    --width: 100%;
+}
+.market-width-near-full {
+    --width: 97%;
+}
+.market-width-medium {
+    --width: 89%;
+}
+
+#property-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    align-items: stretch;
+    grid-auto-rows: 1fr;
+}
+#property-grid .property {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 100%;
+    overflow: hidden;
+}
+#property-grid .photo {
+    flex: 0 0 230px;
+    width: 100%;
+    height: 230px;
+    min-height: 230px;
+}
+#property-grid .photo img { width:100%; height:100%; object-fit:cover; }
+#property-grid .property-info {
+    display:flex;
+    flex:1;
+    flex-direction:column;
+    min-width:0;
+    padding:22px 24px 18px;
+}
+#property-grid .property-info h3 { min-height:29px; margin:0; font-size:23px; line-height:1.25; }
+#property-grid .property-info > p { margin:8px 0 14px; }
+#property-grid .price { display:inline-block; margin-right:8px; }
+#property-grid .score-pill { display:inline-flex; align-self:flex-start; margin:8px 0 0; }
+#property-grid .score-reasons { display:grid; gap:7px; margin:16px 0 0; }
+#property-grid .score-reasons span { line-height:1.55; }
+#property-grid .tags { margin-top:auto; padding-top:18px; }
+#property-grid .property-foot { display:none; }
+.home-explore-link {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    width:100%;
+    min-height:48px;
+    margin:0 0 18px;
+    border:1px solid #cfd8ca;
+    border-radius:14px;
+    background:#e9f0e5;
+    color:#173d36;
+    font-weight:700;
+}
+.home-explore-link:hover { background:#dce9d7; }
+.home-property-actions {
+    display:grid;
+    grid-template-columns:1fr;
+    gap:12px;
+    width:100%;
+    margin:0 0 18px;
+}
+.home-property-actions .home-explore-link { margin:0; }
+.ai-picks-button { border-color:#d9ad83 !important; color:#173d36 !important; font-weight:750 !important; }
+.ai-picks-button:disabled { opacity:.6; cursor:wait; }
+#roommates .person { min-height:94px; padding:18px 22px; border-radius:18px; }
+#roommates .person > div { flex:1; min-width:0; }
+#roommates .avatar { width:48px; height:48px; }
+#roommates .contact { min-width:112px; min-height:48px; }
+#roommates { width:100%; }
+
+/* Two-by-two homes with a balanced vertical utility column. */
+body[data-section='tenant'][data-screen='home'] main > .layout {
+    display:grid;
+    grid-template-columns:minmax(0,2fr) minmax(300px,1fr);
+    align-items:stretch;
+    gap:24px;
+    width:100%;
+}
+body[data-section='tenant'][data-screen='home'] main > .layout > div { min-width:0; width:auto; }
+body[data-section='tenant'][data-screen='home'] main > .layout > aside {
+    order:initial;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    width:100%;
+    height:100%;
+}
+body[data-section='tenant'][data-screen='home'] main > .layout > aside > .card {
+    display:flex;
+    flex:0 0 auto;
+    flex-direction:column;
+    min-width:0;
+    height:auto;
+    margin:0;
+}
+body[data-section='tenant'][data-screen='home'] main > .layout > aside > .card:nth-child(-n+2) {
+    flex:1 1 0;
+}
+body[data-section='tenant'][data-screen='home'] main > .layout > aside .edit,
+body[data-section='tenant'][data-screen='home'] main > .layout > aside .secondary {
+    margin-top:auto;
+    align-self:flex-start;
+}
+
+@media(max-width:1100px) {
+ body[data-section='tenant'][data-screen='home'] main > .layout { grid-template-columns:1fr; }
+ body[data-section='tenant'][data-screen='home'] main > .layout > aside { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+
+@media(max-width:900px) {
+ #property-grid { grid-template-columns:1fr; }
+}
+
+.rental .partial-rental-help {
+    max-width: 700px;
+    margin: 16px 0 0;
+    color: #d0ddd0;
+    font-size: 12px;
+    line-height: 1.7;
+}
+.rental-actions > a.muted-button {
+    text-decoration: none;
+}
+
+/* Move-in message and the optional partial-rental promotion. */
+.rental .move-in-arrival { margin:24px 0; padding:28px 32px; border:1px solid #ffffff20; border-radius:18px; background:linear-gradient(120deg,#ffffff08,#ffffff03); }
+.arrival-copy { display:grid; gap:8px; }
+.arrival-copy strong { color:#efc5a1; font:400 34px/1.12 'Playfair Display',Georgia,serif; }
+.arrival-copy > span { color:#d0ddd0; font-size:13px; line-height:1.65; }
+.arrival-copy--welcome { min-height:92px; align-content:center; text-align:center; }
+.arrival-copy--welcome strong { font-size:40px; }
+.arrival-kicker { color:#efc5a1 !important; font-size:10px !important; font-weight:800; letter-spacing:.17em; }
+.move-in-arrival--offer { border-color:#efc5a166 !important; background:linear-gradient(120deg,#315e50,#1d493f) !important; box-shadow:inset 0 0 0 1px #efc5a112; }
+.partial-offer-highlight { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:26px; }
+.partial-offer-highlight__discount { display:grid; place-items:center; align-content:center; width:112px; height:112px; border-radius:26px; background:#efc5a1; color:#173d36; box-shadow:0 10px 28px #0c282333; }
+.partial-offer-highlight__discount strong { font:700 36px/1 Georgia,serif; }
+.partial-offer-highlight__discount span { margin-top:3px; font-size:12px; font-weight:900; letter-spacing:.18em; }
+.partial-offer-highlight s { opacity:.7; }
+.partial-offer-highlight b { color:#fff; font-size:1.18em; }
+.rental-actions > a.partial-offer-active { border-color:#efc5a1; background:#efc5a1; color:#173d36; font-weight:800; }
+@media(max-width:600px) {
+ .home-property-actions { grid-template-columns:1fr; }
+ body[data-section='tenant'][data-screen='home'] main > .layout > aside { display:grid; grid-template-columns:1fr; }
+ #property-grid .photo { flex-basis:190px; min-height:190px; height:190px; }
+ #property-grid .property-info { padding:19px 18px 16px; }
+ #roommates .person { align-items:flex-start; flex-wrap:wrap; }
+ #roommates .contact { width:100%; }
+ .rental .move-in-arrival { padding:24px 18px; text-align:center; }
+ .partial-offer-highlight { grid-template-columns:1fr; }
+ .partial-offer-highlight__discount { width:94px; height:94px; margin:auto; }
+ .arrival-copy strong,.arrival-copy--welcome strong { font-size:30px; }
+ .arrival-copy > span { font-size:11px; }
+}

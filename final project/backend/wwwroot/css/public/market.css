@@ -1,0 +1,78 @@
+/* This page uses the common interior components. Add page-only styles here. */
+@import url('../shared/flow.css');
+.market-controls .market-ai-advice {
+    grid-column:4;
+    min-height:48px;
+    padding:10px 18px;
+    border:1px solid #d7b184;
+    border-radius:12px;
+    background:#173d36;
+    color:#fffaf1;
+    font-weight:750;
+    cursor:pointer;
+}
+.market-controls .market-ai-advice:hover { background:#285d50; }
+.market-controls .market-ai-advice:disabled { opacity:.65; cursor:wait; }
+#feature-dialog,#feature-dialog-content { scrollbar-width:none; -ms-overflow-style:none; overscroll-behavior:contain; }
+#feature-dialog { overflow:hidden; }
+#feature-dialog::-webkit-scrollbar,#feature-dialog-content::-webkit-scrollbar { width:0; height:0; display:none; }
+
+.market-overview-grid { display:grid; grid-template-columns:minmax(0, 1fr) minmax(360px, .95fr); gap:26px; align-items:stretch; margin-bottom:26px; }
+.market-stat-block .stats-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); margin:0; height:100%; }
+.market-stat-block .stat-card { min-height:0; }
+.market-overview-grid--landlord,
+.market-overview-grid--tenant,
+.market-overview-grid--guest { grid-template-columns:1fr; }
+.market-overview-grid--landlord .market-stat-block .stats-grid,
+.market-overview-grid--tenant .market-stat-block .stats-grid,
+.market-overview-grid--guest .market-stat-block .stats-grid { grid-template-columns:repeat(4, minmax(0, 1fr)); }
+.fee-offers { margin:0; min-width:0; }
+.fee-offers__heading { display:flex; justify-content:space-between; align-items:flex-start; gap:18px; }
+.fee-offers__heading h2 { margin:5px 0 8px; }
+.fee-offers__heading p { margin:0; max-width:720px; }
+.offer-empty { margin-top:24px; padding:26px; border:1px dashed #cfd7c8; border-radius:18px; background:#f4f6ef; display:grid; gap:5px; color:#53655e; }
+.offer-empty strong { color:#173d36; }
+.offer-list { display:grid; gap:12px; margin-top:24px; }
+.offer-item { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:20px; border:1px solid #e1dbce; border-radius:18px; background:#fffdf9; }
+.offer-item h3 { margin:9px 0 5px; }
+.offer-item p { margin:0; color:#68756f; }
+.offer-price { display:grid; grid-template-columns:auto auto; align-items:baseline; gap:4px 12px; min-width:140px; text-align:right; }
+.offer-price small { grid-column:1 / -1; }
+.offer-price span { color:#7b817d; text-decoration:line-through; }
+.offer-price strong { color:#173d36; font-size:23px; }
+.offer-price .offer-edit { grid-column:1 / -1; justify-self:end; margin-top:8px; }
+.offer-status--active { background:#dfeadb; }
+.offer-status--scheduled { background:#f3e6c9; }
+.offer-status--ended { background:#ece9e2; }
+.fee-preview { margin:18px 0; padding:18px; border-radius:16px; background:#e8efe3; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.fee-preview strong { font-size:20px; color:#173d36; }
+.ai-coming-soon { padding:14px 4px 6px; text-align:center; }
+.ai-coming-soon > span { display:grid; place-items:center; width:54px; height:54px; margin:0 auto 16px; border-radius:50%; background:#173d36; color:#f3c493; font-size:25px; }
+dialog:has(#fee-campaign-form) { width:min(720px, calc(100vw - 32px)); }
+#fee-campaign-form .form-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+#fee-campaign-form .field { min-width:0; }
+#fee-campaign-form select,
+#fee-campaign-form input { width:100%; min-width:0; }
+#fee-campaign-form select { padding-right:44px; text-overflow:ellipsis; }
+
+@media (max-width: 760px) {
+    .market-controls .market-ai-advice { grid-column:1 / -1; }
+    .market-overview-grid { grid-template-columns:1fr; }
+    .market-stat-block .stats-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+    .fee-offers__heading, .offer-item, .fee-preview { align-items:stretch; flex-direction:column; }
+    .fee-offers__heading .row-actions { width:100%; }
+    .fee-offers__heading button { flex:1; }
+    .offer-price { text-align:left; }
+    .offer-price .offer-edit { justify-self:start; }
+}
+
+@media (max-width: 1000px) {
+    .market-overview-grid--landlord .market-stat-block .stats-grid,
+    .market-overview-grid--tenant .market-stat-block .stats-grid,
+    .market-overview-grid--guest .market-stat-block .stats-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 480px) {
+    .market-stat-block .stats-grid { grid-template-columns:1fr; }
+    #fee-campaign-form .form-grid { grid-template-columns:1fr; }
+}

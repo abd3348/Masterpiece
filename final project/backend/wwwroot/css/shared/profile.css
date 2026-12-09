@@ -1,0 +1,51 @@
+body[data-screen='profile'] #app {
+    max-width: 1100px;
+    margin-inline: auto;
+}
+body[data-screen='profile'] .page-heading {
+    margin-block: 12px 18px;
+}
+body[data-screen='profile'] .page-heading h1 {
+    font-size: clamp(28px, 3vw, 40px);
+}
+body[data-screen='profile'] .profile-card {
+    padding: clamp(20px, 2.4vw, 32px);
+}
+.profile-card-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--line, #e1dbce);
+}
+body[data-screen='profile'] .profile-card-header h2 { margin: 0 0 6px; font-size: 25px; }
+body[data-screen='profile'] .profile-card-header .avatar-circle { margin: 0; width: 56px; height: 56px; flex-shrink: 0; }
+.profile-card-header > a { margin-inline-start: auto; }
+.profile-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; }
+body[data-screen='profile'] .profile-fields .field { margin: 0; gap: 6px; min-width: 0; }
+body[data-screen='profile'] .profile-fields :is(input, select) { min-height: 44px; padding: 10px 14px; }
+.profile-destination { grid-column: 1 / -1; }
+body[data-screen='profile'] .profile-save-actions { margin: 20px 0 0; gap: 12px; }
+#profile-success:empty { display: none; }
+.profile-face-slot { display: none; }
+body[data-screen='profile'] .profile-card > .face-profile {
+    margin: 22px 0 0;
+    padding: 20px 0 0;
+    border: 0;
+    border-top: 1px solid var(--line, #e1dbce);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+body[data-screen='profile'] .face-profile h2 { margin: 0 0 6px; font-size: 24px; }
+body[data-screen='profile'] .face-profile p { margin: 6px 0; }
+body[data-screen='profile'] .face-profile .row-actions { margin: 14px 0 0; gap: 12px; }
+.face-profile-status:empty { display: none; }
+body[data-screen='profile'] #negotiated-rent { margin-top: 16px; padding: 18px 24px; }
+#negotiated-rent > summary { cursor: pointer; font-weight: 600; }
+@media (max-width: 600px) {
+    .profile-fields { grid-template-columns: 1fr; }
+    .profile-card-header { flex-wrap: wrap; }
+    .profile-card-header > a { margin-inline-start: 0; width: 100%; }
+}

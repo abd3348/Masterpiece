@@ -1,0 +1,25 @@
+.face-dialog {
+    box-sizing: border-box;
+    width: min(540px, calc(100vw - 24px));
+    max-height: calc(100dvh - 24px);
+    padding: 24px;
+    overflow-y: auto;
+    border: 1px solid var(--line, #ddd8cd);
+    border-radius: 20px;
+    background: var(--surface, #fffdf9);
+    color: var(--ink, #173d36);
+    font-family: inherit;
+}
+.face-dialog::backdrop { background: #102d28ad; }
+.face-dialog h2 { margin: 0 0 16px; }
+.face-preview { position: relative; overflow: hidden; border-radius: 14px; background: #102d28; }
+.face-preview video { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transform: scaleX(-1); }
+.face-guide { position: absolute; inset: 12% 27%; border: 2px solid #f1d9ab; border-radius: 50%; pointer-events: none; }
+.face-instruction { font-size: 18px; font-weight: 600; min-height: 28px; }
+.face-hint { min-height: 24px; }
+.face-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.face-credentials label { display: block; margin: 16px 0; }
+.face-credentials input[type="password"] { display: block; box-sizing: border-box; width: 100%; padding: 12px; margin-top: 8px; }
+.face-credentials .face-consent { display: flex; align-items: flex-start; gap: 8px; }
+.face-login-button { margin-top: 14px; width: 100%; min-height: 48px; border: 1px solid #cfd7c8; border-radius: 14px; background: #e8eee3; color: #173d36; cursor: pointer; font: inherit; }
+.face-login-button:disabled { cursor: wait; opacity: .65; }

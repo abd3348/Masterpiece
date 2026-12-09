@@ -1,0 +1,32 @@
+@using System.Text.Json
+@{ Layout = null; var checkout = (JsonElement)ViewData["Checkout"]!; }
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Publishing fee — Campus Mate</title>
+    <link rel="stylesheet" href="/css/public/stripe-return.css">
+</head>
+<body>
+<main>
+    <a class="brand" href="/">Campus Mate</a>
+    @if (checkout.GetProperty("testMode").GetBoolean()) { <p class="checkout-test-badge">Stripe Sandbox · test payment</p> }
+    <h1>Review your posting fee</h1>
+    <p>@checkout.GetProperty("feeLabel").GetString()</p>
+    <dl class="checkout-breakdown">
+        <div><dt>Original fee</dt><dd>JOD @checkout.GetProperty("originalAmount")</dd></div>
+        @if (checkout.GetProperty("discount").ValueKind != JsonValueKind.Null)
+        { <div><dt>Campaign discount</dt><dd>@checkout.GetProperty("discount")%</dd></div> }
+        <div class="checkout-total"><dt>Posting fee after discount</dt><dd>JOD @checkout.GetProperty("jodAmount")</dd></div>
+        <div><dt>Amount charged by Stripe</dt><dd>@checkout.GetProperty("chargeAmount") @checkout.GetProperty("chargeCurrency").GetString()</dd></div>
+    </dl>
+    <p id="payment-mode">Your posting fee is priced in Jordanian dinars. Stripe will charge the equivalent shown above in @checkout.GetProperty("chargeCurrency").GetString(). Paid posting fees are non-refundable when you delete an advertisement.</p>
+    <div class="actions">
+        @if (checkout.GetProperty("canPay").GetBoolean())
+        { <a href="@checkout.GetProperty("stripeUrl").GetString()">Continue to Stripe</a> }
+        else { <p>This checkout is already paid or no longer available. Return to your account for the latest status.</p> }
+        <a class="checkout-secondary" href="@checkout.GetProperty("returnUrl").GetString()">Back to my account</a>
+    </div>
+</main>
+</body>
+</html>

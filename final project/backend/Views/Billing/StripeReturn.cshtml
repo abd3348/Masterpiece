@@ -1,0 +1,21 @@
+@{ Layout = null; }
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Payment status — Campus Mate</title>
+    <link rel="stylesheet" href="/css/public/stripe-return.css">
+</head>
+<body>
+<main>
+    <a class="brand" href="/">Campus Mate</a>
+    <h1 id="payment-title">Checking your payment</h1>
+    <p id="payment-description" role="status" aria-live="polite">Waiting for payment confirmation.</p>
+    <p id="payment-amount"></p>
+    <p id="payment-mode"></p>
+    <div class="actions"><a id="payment-return" href="/">Return to Campus Mate</a>
+        <button type="button" id="payment-refresh" hidden>Check again</button></div>
+</main>
+<script src="/js/public/stripe-return.js"></script>
+</body>
+</html>
