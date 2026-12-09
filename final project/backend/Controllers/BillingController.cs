@@ -16,11 +16,14 @@ public sealed class BillingController(CampusService s) : Controller
     }
     [HttpGet("api/billing/stripe/status/{id}")]
     public async Task<IActionResult> StripeStatus(string id) => Ok(await s.StripePaymentStatus(id));
+    [HttpPost("api/billing/stripe/embedded/{id}")]
+    public async Task<IActionResult> EmbeddedSession(string id) => Ok(await s.StripeEmbeddedSession(id));
     [HttpGet("billing/stripe/return")]
     public IActionResult StripeReturn() => View("StripeReturn");
     [HttpGet("billing/stripe/checkout/{id}")]
     public async Task<IActionResult> StripeCheckout(string id)
     {
+        Response.Headers.CacheControl = "no-store";
         ViewData["Checkout"] = JsonSerializer.SerializeToElement(await s.StripeCheckoutSummary(id), new JsonSerializerOptions(JsonSerializerDefaults.Web));
         return View("StripeCheckout");
     }

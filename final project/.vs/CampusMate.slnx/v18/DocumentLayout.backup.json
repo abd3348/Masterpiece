@@ -1,21 +1,21 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\user\\Desktop\\Masterpiece\\Masterpiece\\frontend\\",
+  "WorkspaceRootPath": "C:\\Users\\user\\Desktop\\Masterpiece\\Masterpiece\\final project\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{08BD97DB-49B1-2DFD-7B85-8E372F42E204}|backend\\CampusMate.csproj|c:\\users\\user\\desktop\\masterpiece\\masterpiece\\frontend\\backend\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{08BD97DB-49B1-2DFD-7B85-8E372F42E204}|backend\\CampusMate.csproj|c:\\users\\user\\desktop\\masterpiece\\masterpiece\\final project\\backend\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{08BD97DB-49B1-2DFD-7B85-8E372F42E204}|backend\\CampusMate.csproj|solutionrelative:backend\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{08BD97DB-49B1-2DFD-7B85-8E372F42E204}|backend\\CampusMate.csproj|c:\\users\\user\\desktop\\masterpiece\\masterpiece\\frontend\\backend\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "AbsoluteMoniker": "D:0:0:{08BD97DB-49B1-2DFD-7B85-8E372F42E204}|backend\\CampusMate.csproj|c:\\users\\user\\desktop\\masterpiece\\masterpiece\\final project\\backend\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
       "RelativeMoniker": "D:0:0:{08BD97DB-49B1-2DFD-7B85-8E372F42E204}|backend\\CampusMate.csproj|solutionrelative:backend\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{08BD97DB-49B1-2DFD-7B85-8E372F42E204}|backend\\CampusMate.csproj|c:\\users\\user\\desktop\\masterpiece\\masterpiece\\frontend\\backend\\controllers\\billingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{08BD97DB-49B1-2DFD-7B85-8E372F42E204}|backend\\CampusMate.csproj|c:\\users\\user\\desktop\\masterpiece\\masterpiece\\final project\\backend\\controllers\\billingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{08BD97DB-49B1-2DFD-7B85-8E372F42E204}|backend\\CampusMate.csproj|solutionrelative:backend\\controllers\\billingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{08BD97DB-49B1-2DFD-7B85-8E372F42E204}|backend\\CampusMate.csproj|c:\\users\\user\\desktop\\masterpiece\\masterpiece\\frontend\\backend\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{08BD97DB-49B1-2DFD-7B85-8E372F42E204}|backend\\CampusMate.csproj|c:\\users\\user\\desktop\\masterpiece\\masterpiece\\final project\\backend\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{08BD97DB-49B1-2DFD-7B85-8E372F42E204}|backend\\CampusMate.csproj|solutionrelative:backend\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
@@ -42,9 +42,9 @@
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\user\\Desktop\\Masterpiece\\Masterpiece\\frontend\\backend\\Program.cs",
+              "DocumentMoniker": "C:\\Users\\user\\Desktop\\Masterpiece\\Masterpiece\\final project\\backend\\Program.cs",
               "RelativeDocumentMoniker": "backend\\Program.cs",
-              "ToolTip": "C:\\Users\\user\\Desktop\\Masterpiece\\Masterpiece\\frontend\\backend\\Program.cs",
+              "ToolTip": "C:\\Users\\user\\Desktop\\Masterpiece\\Masterpiece\\final project\\backend\\Program.cs",
               "RelativeToolTip": "backend\\Program.cs",
               "ViewState": "AgIAAGUAAAAAAAAAAAAowHMAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -55,9 +55,9 @@
               "$type": "Document",
               "DocumentIndex": 1,
               "Title": "appsettings.json",
-              "DocumentMoniker": "C:\\Users\\user\\Desktop\\Masterpiece\\Masterpiece\\frontend\\backend\\appsettings.json",
+              "DocumentMoniker": "C:\\Users\\user\\Desktop\\Masterpiece\\Masterpiece\\final project\\backend\\appsettings.json",
               "RelativeDocumentMoniker": "backend\\appsettings.json",
-              "ToolTip": "C:\\Users\\user\\Desktop\\Masterpiece\\Masterpiece\\frontend\\backend\\appsettings.json",
+              "ToolTip": "C:\\Users\\user\\Desktop\\Masterpiece\\Masterpiece\\final project\\backend\\appsettings.json",
               "RelativeToolTip": "backend\\appsettings.json",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAArAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
@@ -67,9 +67,9 @@
               "$type": "Document",
               "DocumentIndex": 2,
               "Title": "BillingController.cs",
-              "DocumentMoniker": "C:\\Users\\user\\Desktop\\Masterpiece\\Masterpiece\\frontend\\backend\\Controllers\\BillingController.cs",
+              "DocumentMoniker": "C:\\Users\\user\\Desktop\\Masterpiece\\Masterpiece\\final project\\backend\\Controllers\\BillingController.cs",
               "RelativeDocumentMoniker": "backend\\Controllers\\BillingController.cs",
-              "ToolTip": "C:\\Users\\user\\Desktop\\Masterpiece\\Masterpiece\\frontend\\backend\\Controllers\\BillingController.cs",
+              "ToolTip": "C:\\Users\\user\\Desktop\\Masterpiece\\Masterpiece\\final project\\backend\\Controllers\\BillingController.cs",
               "RelativeToolTip": "backend\\Controllers\\BillingController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -79,9 +79,9 @@
               "$type": "Document",
               "DocumentIndex": 3,
               "Title": "AccountController.cs",
-              "DocumentMoniker": "C:\\Users\\user\\Desktop\\Masterpiece\\Masterpiece\\frontend\\backend\\Controllers\\AccountController.cs",
+              "DocumentMoniker": "C:\\Users\\user\\Desktop\\Masterpiece\\Masterpiece\\final project\\backend\\Controllers\\AccountController.cs",
               "RelativeDocumentMoniker": "backend\\Controllers\\AccountController.cs",
-              "ToolTip": "C:\\Users\\user\\Desktop\\Masterpiece\\Masterpiece\\frontend\\backend\\Controllers\\AccountController.cs",
+              "ToolTip": "C:\\Users\\user\\Desktop\\Masterpiece\\Masterpiece\\final project\\backend\\Controllers\\AccountController.cs",
               "RelativeToolTip": "backend\\Controllers\\AccountController.cs",
               "ViewState": "AgIAABAAAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",

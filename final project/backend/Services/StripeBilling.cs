@@ -44,6 +44,7 @@ public sealed partial class CampusService
     async Task<object> StripeCheckout(string feeId)
     {
         stripe.RequireConfigured();
+        stripe.PublishableKey();
         var origin = stripe.ReturnOrigin();
         var token = accessor.HttpContext!.RequestAborted;
         for (var retry = 0; retry < 2; retry++)
@@ -83,6 +84,13 @@ public sealed partial class CampusService
                 await transaction.CommitAsync();
             }
             var session = attempt.SessionId is null ? await stripe.Create(attempt, token) : await stripe.Get(attempt.SessionId, token);
+            // Close the old hosted checkout before issuing a replacement, preventing two payable sessions.
+            if (session.Status == "open" && session.UiMode != "embedded_page")
+            {
+                ValidateStripeSession(attempt, session);
+                session = await stripe.Expire(session.Id, token);
+                Need(session.Status == "expired", "The previous checkout is still open. Try again.", 409);
+            }
             await using (var transaction = await BillingTransaction())
             {
                 await db.Entry(attempt).ReloadAsync();
@@ -98,8 +106,8 @@ public sealed partial class CampusService
             if (session.Status == "expired") continue;
             if (session.Status == "complete" || attempt.State == "paid")
                 return new { checkoutUrl = origin + "/billing/stripe/return?attempt=" + attempt.Id + "&outcome=success" };
-            Need(Uri.TryCreate(session.Url, UriKind.Absolute, out var checkout) && checkout.Scheme == "https" && checkout.Host == "checkout.stripe.com",
-                "Stripe returned an invalid checkout address.", 502);
+            Need(session.UiMode == "embedded_page" && !string.IsNullOrWhiteSpace(session.ClientSecret),
+                "Stripe could not initialize embedded payment.", 502);
             return new { checkoutUrl = origin + "/billing/stripe/checkout/" + attempt.Id };
         }
         throw new DomainException(409, "Checkout expired. Please try again.");
@@ -205,9 +213,28 @@ public sealed partial class CampusService
             discount = fee.DiscountPercent, chargeAmount = attempt.ChargeAmount / 100m,
             chargeCurrency = attempt.ChargeCurrency.ToUpperInvariant(), rate = attempt.ConversionRate,
             testMode = !attempt.LiveMode,
-            canPay = fee.Status == "unpaid" && attempt.State == "open" && attempt.ExpiresAt > DateTimeOffset.UtcNow,
-            stripeUrl = attempt.CheckoutUrl,
+            canPay = fee.Status == "unpaid" && attempt.State is "open" or "expired" or "creating",
+            attemptId = attempt.Id,
             returnUrl = "/#" + Uri.EscapeDataString(fee.PropertyId is not null ? "landlord/dashboard.html" : "tenant/sublets.html")
         };
+    }
+    public async Task<object> StripeEmbeddedSession(string id)
+    {
+        var original = await db.StripeCheckoutAttempts.AsNoTracking().SingleOrDefaultAsync(a => a.Id == id);
+        Need(original is not null, "Payment attempt not found.", 404);
+        var fee = await FeeFor(original!.FeeId);
+        if (fee.Status == "paid")
+            return new { completed = true, attemptId = original.Id };
+        var next = System.Text.Json.JsonSerializer.SerializeToElement(await StripeCheckout(fee.Id));
+        var nextUrl = next.GetProperty("checkoutUrl").GetString()!;
+        var local = new Uri(nextUrl);
+        if (local.AbsolutePath != "/billing/stripe/checkout/" + id)
+            return new { checkoutUrl = local.PathAndQuery };
+        var attempt = await db.StripeCheckoutAttempts.AsNoTracking().SingleAsync(a => a.Id == id);
+        var session = await stripe.Get(attempt.SessionId!, accessor.HttpContext!.RequestAborted);
+        ValidateStripeSession(attempt, session);
+        Need(session.UiMode == "embedded_page" && session.Status == "open" && !string.IsNullOrWhiteSpace(session.ClientSecret),
+            "This checkout is no longer available. Return to your advertisement.", 409);
+        return new { clientSecret = session.ClientSecret, publishableKey = stripe.PublishableKey(), attemptId = id };
     }
 }

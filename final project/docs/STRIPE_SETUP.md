@@ -4,6 +4,10 @@ The Stripe provider handles property and partial-rental publishing fees. All exi
 
 ## Server configuration
 
+Payments now use Embedded Checkout inside `/billing/stripe/checkout/{attemptId}`. Stripe.js loads from `https://js.stripe.com/endive/stripe.js`, mounts its secure card form on the site and uses `ui_mode=embedded_page` with `redirect_on_completion=never`. The form's completion callback waits for the existing webhook-confirmed payment state. It never marks a fee paid itself.
+
+Configure `Stripe:PublishableKey` alongside the secret key using User Secrets. Both keys must belong to the same Stripe account and mode. The owner-only, CSRF-protected embedded endpoint retrieves the session's client secret directly from Stripe; it is not persisted in the database or included in URLs. Old open hosted sessions are expired before creating a replacement embedded checkout. Completed sessions are reconciled instead of charged again.
+
 The default provider is Stripe in Test mode. No secret is committed. Configure secrets locally with:
 
 ```powershell

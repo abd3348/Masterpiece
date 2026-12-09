@@ -1,4 +1,6 @@
 @using System.Text.Json
+@using Microsoft.AspNetCore.Antiforgery
+@inject IAntiforgery Antiforgery
 @{ Layout = null; var checkout = (JsonElement)ViewData["Checkout"]!; }
 <!doctype html>
 <html lang="en">
@@ -6,12 +8,14 @@
     <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Publishing fee — Campus Mate</title>
     <link rel="stylesheet" href="/css/public/stripe-return.css">
+    <script src="https://js.stripe.com/endive/stripe.js" defer></script>
+    <script src="/js/public/stripe-checkout.js" defer></script>
 </head>
 <body>
 <main>
     <a class="brand" href="/">Campus Mate</a>
     @if (checkout.GetProperty("testMode").GetBoolean()) { <p class="checkout-test-badge">Stripe Sandbox · test payment</p> }
-    <h1>Review your posting fee</h1>
+    <h1>Pay your posting fee</h1>
     <p>@checkout.GetProperty("feeLabel").GetString()</p>
     <dl class="checkout-breakdown">
         <div><dt>Original fee</dt><dd>JOD @checkout.GetProperty("originalAmount")</dd></div>
@@ -23,7 +27,14 @@
     <p id="payment-mode">Your posting fee is priced in Jordanian dinars. Stripe will charge the equivalent shown above in @checkout.GetProperty("chargeCurrency").GetString(). Paid posting fees are non-refundable when you delete an advertisement.</p>
     <div class="actions">
         @if (checkout.GetProperty("canPay").GetBoolean())
-        { <a href="@checkout.GetProperty("stripeUrl").GetString()">Continue to Stripe</a> }
+        {
+            <section id="embedded-payment" data-attempt="@checkout.GetProperty("attemptId").GetString()" data-csrf="@Antiforgery.GetAndStoreTokens(Context).RequestToken">
+                <h2>Payment details</h2>
+                <p id="checkout-status" role="status" aria-live="polite">Loading secure payment form…</p>
+                <div id="stripe-checkout"></div>
+                <button type="button" id="checkout-retry" hidden>Try again</button>
+            </section>
+        }
         else { <p>This checkout is already paid or no longer available. Return to your account for the latest status.</p> }
         <a class="checkout-secondary" href="@checkout.GetProperty("returnUrl").GetString()">Back to my account</a>
     </div>

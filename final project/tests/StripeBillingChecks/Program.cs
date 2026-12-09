@@ -44,6 +44,7 @@ try
     var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
     {
         ["Payments:Provider"] = "Stripe", ["Stripe:Mode"] = "Test", ["Stripe:SecretKey"] = "sk_test_fixture",
+        ["Stripe:PublishableKey"] = "pk_test_fixture",
         ["Stripe:WebhookSecret"] = "whsec_fixture", ["Stripe:ChargeCurrency"] = "usd",
         ["Stripe:JodToChargeRate"] = "1.41043724", ["Campus:PublicOrigin"] = "http://localhost:5080"
     }).Build();
@@ -89,6 +90,10 @@ try
     Check(System.Text.Json.JsonSerializer.Serialize(await Run(owner.Id, s => s.StripePaymentStatus(attempt.Id))).Contains("pending"),
         "Checkout creation does not mark a fee paid");
     await Denied(async () => { await Run(stranger.Id, s => s.StripePaymentStatus(attempt.Id)); }, 403);
+    await Denied(async () => { await Run(stranger.Id, s => s.StripeEmbeddedSession(attempt.Id)); }, 403);
+    var embedded = System.Text.Json.JsonSerializer.SerializeToElement(await Run(owner.Id, s => s.StripeEmbeddedSession(attempt.Id)));
+    Check(embedded.GetProperty("clientSecret").GetString()!.StartsWith(attempt.SessionId!)
+        && embedded.GetProperty("publishableKey").GetString() == "pk_test_fixture", "Only the owner receives the embedded session credentials");
     await Denied(async () => { await Run<object?>(null, async s => { await s.StripeWebhook("{}", "t=1,v1=bad"); return null; }); }, 400);
     var paid = network.Sessions[attempt.SessionId!];
     paid["status"] = "complete"; paid["payment_status"] = "paid"; paid["payment_intent"] = "pi_test_fixture";
@@ -153,9 +158,15 @@ sealed class StripeNetwork : HttpMessageHandler
     protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken token)
     {
         JsonObject session;
-        if (request.Method == HttpMethod.Post)
+        if (request.Method == HttpMethod.Post && request.RequestUri!.AbsolutePath.EndsWith("/expire"))
+        {
+            session = Sessions[request.RequestUri.Segments[^2].TrimEnd('/')];
+            session["status"] = "expired";
+        }
+        else if (request.Method == HttpMethod.Post)
         {
             var form = QueryHelpers.ParseQuery(await request.Content!.ReadAsStringAsync(token));
+            CheckOptions(form);
             var key = request.Headers.GetValues("Idempotency-Key").Single();
             if (keys.TryGetValue(key, out var existing)) session = Sessions[existing];
             else
@@ -165,6 +176,7 @@ sealed class StripeNetwork : HttpMessageHandler
                 session = new JsonObject
                 {
                     ["id"] = id, ["object"] = "checkout.session", ["mode"] = "payment", ["status"] = "open",
+                    ["ui_mode"] = form["ui_mode"].ToString(), ["client_secret"] = id + "_secret_fixture",
                     ["payment_status"] = "unpaid", ["client_reference_id"] = form["client_reference_id"].ToString(),
                     ["amount_total"] = long.Parse(form["line_items[0][price_data][unit_amount]"].ToString()),
                     ["currency"] = form["line_items[0][price_data][currency]"].ToString(), ["livemode"] = false,
@@ -184,5 +196,11 @@ sealed class StripeNetwork : HttpMessageHandler
             };
         }
         return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(session.ToJsonString(), Encoding.UTF8, "application/json") };
+    }
+    static void CheckOptions(Dictionary<string, Microsoft.Extensions.Primitives.StringValues> form)
+    {
+        if (form["ui_mode"] != "embedded_page" || form["redirect_on_completion"] != "never"
+            || form.ContainsKey("success_url") || form.ContainsKey("cancel_url"))
+            throw new Exception("Checkout must embed the payment form without hosted redirects.");
     }
 }

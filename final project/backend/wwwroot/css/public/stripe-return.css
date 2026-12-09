@@ -17,3 +17,7 @@ button { color: #173d36; background: #e8eee3; border: 1px solid #cfd7c8; }
 .checkout-total { padding-block: 16px; border-block: 1px solid #e1dbce; }
 .actions .checkout-secondary { background: #e8eee3; color: #173d36; }
 @media (max-width: 420px) { .checkout-breakdown > div { flex-direction: column; gap: 4px; } }
+#embedded-payment { width: 100%; min-width: 0; }
+#embedded-payment h2 { margin-top: 0; font: 400 24px/1.3 Georgia, serif; }
+#checkout-status { font-size: 14px; color: #68756f; }
+#stripe-checkout { min-height: 120px; margin: 20px -12px 0; }

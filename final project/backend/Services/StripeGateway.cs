@@ -8,6 +8,13 @@ namespace CampusMate.Services;
 public sealed class StripeGateway(HttpClient http, IConfiguration config, IWebHostEnvironment environment, ILogger<StripeGateway> logger)
 {
     public bool LiveMode => string.Equals(config["Stripe:Mode"], "Live", StringComparison.OrdinalIgnoreCase);
+    public string PublishableKey()
+    {
+        var key = config["Stripe:PublishableKey"] ?? "";
+        if (!key.StartsWith(LiveMode ? "pk_live_" : "pk_test_", StringComparison.Ordinal))
+            throw new DomainException(503, "Configure the Stripe publishable key for embedded payment.");
+        return key;
+    }
     public void RequireConfigured()
     {
         var key = config["Stripe:SecretKey"] ?? "";
@@ -51,8 +58,8 @@ public sealed class StripeGateway(HttpClient http, IConfiguration config, IWebHo
             Mode = "payment",
             AllowedPaymentMethodTypes = ["card"],
             ClientReferenceId = attempt.Id,
-            SuccessUrl = attempt.ReturnOrigin + "/billing/stripe/return?attempt=" + attempt.Id + "&outcome=success",
-            CancelUrl = attempt.ReturnOrigin + "/billing/stripe/return?attempt=" + attempt.Id + "&outcome=cancel",
+            UiMode = "embedded_page",
+            RedirectOnCompletion = "never",
             Metadata = new() { ["feeId"] = attempt.FeeId, ["attemptId"] = attempt.Id, ["userId"] = attempt.UserId },
             LineItems = [new SessionLineItemOptions
             {
@@ -85,6 +92,14 @@ public sealed class StripeGateway(HttpClient http, IConfiguration config, IWebHo
         {
             logger.LogWarning("Stripe session lookup failed ({Status})", error.HttpStatusCode);
             throw new DomainException(502, "Stripe payment status is temporarily unavailable. Try again.");
+        }
+    }
+    public async Task<Session> Expire(string id, CancellationToken cancellationToken)
+    {
+        try { return await Sessions().ExpireAsync(id, cancellationToken: cancellationToken); }
+        catch (StripeException)
+        {
+            throw new DomainException(502, "The previous checkout could not be closed. Retry to check its payment status safely.");
         }
     }
     public Event Verify(string body, string signature)
