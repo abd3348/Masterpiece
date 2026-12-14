@@ -24,7 +24,7 @@ public sealed partial class CampusService
     }
     async Task<object> Checkout(ListingFee f)
     {
-        if (UseStripe) return await StripeCheckout(f.Id);
+        if (UseStripe) return await PaymentCheckout(f.Id);
         Need(env.IsDevelopment() && config["Payments:Provider"] == "Development", "Configure a payment provider.", 503);
         await using var transaction = await BillingTransaction();
         await db.Entry(f).ReloadAsync();
@@ -51,7 +51,7 @@ public sealed partial class CampusService
             f.Status = "paid"; f.PaidAt = DateTimeOffset.UtcNow; f.Simulated = true; f.Provider = "development"; f.ProviderPaymentId = "development-" + f.Id;
             db.PaymentEvents.Add(new PaymentEvent { Provider = "development", EventId = f.Id, FeeId = f.Id });
             if (f.PropertyId is int property) { var p = await Property(property); Need(p.Status is "awaiting-fee" or "pending", "This listing is not awaiting a fee."); UpdateListingVisibility(p, f); }
-            else { var o = await Offer(f.PartialOfferId!, true); Need(o.Status == "awaiting-fee", "This room offer is not awaiting a fee."); var r = await RentalFor(o.RentalId, "tenant"); Need(r.Status == "active", "The parent rental has ended."); Need(!await db.PartialOffers.AnyAsync(x => x.Id != o.Id && x.RentalId == o.RentalId && x.RoomNumber == o.RoomNumber && x.Status == "published" && x.StartDate < o.EndDate && x.EndDate > o.StartDate), "Another offer overlaps these dates."); o.Status = "published"; }
+            else { var o = await Offer(f.PartialOfferId!, true); Need(o.Status == "awaiting-fee", "This room offer is not awaiting a fee."); var r = await RentalFor(o.RentalId, "tenant"); Need(r.Status == "active", "The parent rental has ended."); Need(!await RoomOfferConflict(o.Id, o.RentalId, o.RoomNumber, o.StartDate, o.EndDate), "Another offer overlaps these dates."); o.Status = "published"; }
             Log("Development publishing fee confirmed (no real money)"); await Save();
         }
         return f.PropertyId is not null ? "landlord/dashboard.html" : "tenant/sublets.html";

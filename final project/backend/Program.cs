@@ -13,6 +13,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<AppDbContext>(o => o.UseSqlServer(builder.Configuration.GetConnectionString("CampusMate")));
 builder.Services.AddScoped<CampusService>();
 builder.Services.AddHttpClient<StripeGateway>(client => client.Timeout = TimeSpan.FromSeconds(20));
+builder.Services.AddHttpClient<JoPaccGateway>(client => client.Timeout = TimeSpan.FromSeconds(20))
+    .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
 builder.Services.AddSingleton<FaceChallenges>();
 builder.Services.AddSingleton<FaceEngine>();
 builder.Services.AddScoped<FaceLoginService>();

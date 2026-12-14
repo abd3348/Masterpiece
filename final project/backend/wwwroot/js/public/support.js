@@ -4,7 +4,7 @@
     const status = document.getElementById('support-status');
     const live = window.CampusConfig.mode === 'api';
     if (live) {
-        form.previousElementSibling.textContent = 'Your request is saved for administrator review. Please do not include passwords or payment details.';
+        form.previousElementSibling.textContent = 'Do not include passwords or card details.';
         form.querySelector('[type=submit]').textContent = 'Submit support request ↗';
         form.elements.message.maxLength = 1200;
     }
@@ -16,7 +16,7 @@
             const button = form.querySelector('[type=submit]'); button.disabled = true;
             try {
                 const result = await window.CampusAPI.submitSupport(message);
-                status.textContent = `Your support request was saved for review. Reference: ${result.reference}`;
+                status.textContent = `Request submitted. Reference: ${result.reference}`;
                 form.elements.message.value = '';
             } catch (error) { status.textContent = error.message; }
             finally { button.disabled = false; }

@@ -40,7 +40,7 @@ window.CampusPages = {
         >
         <main class="feature-main"
             ><div id="feature-status" class="status-message" role="alert"></div
-            ><div id="feature-app"><p class="loading">Loading your next chapter…</p></div></main
+            ><div id="feature-app"><p class="loading">Loading…</p></div></main
         >
         <footer
             ><span
@@ -98,7 +98,7 @@ window.CampusPages = {
         >
         <main class="feature-main"
             ><div id="feature-status" class="status-message" role="alert"></div
-            ><div id="feature-app"><p class="loading">Loading your next chapter…</p></div></main
+            ><div id="feature-app"><p class="loading">Loading…</p></div></main
         >
         <footer
             ><span
@@ -201,7 +201,7 @@ window.CampusPages = {
 <section class="form-panel" aria-labelledby="login-title">
 <a class="back" href="../public/index.html"><span aria-hidden="true">↖</span> Back to home</a>
 <div class="form-card">
-<p class="eyebrow"><span></span> WELCOME HOME</p><h2 id="login-title">Good to have you back.</h2><p class="sub">Your space. Your people. Pick up where you left off.</p>
+<p class="eyebrow"><span></span> WELCOME HOME</p><h2 id="login-title">Sign in</h2>
 <form id="login-form">
 <div class="field"><label for="email">Email address</label><div class="input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><input id="email" name="email" data-regex="email" type="email" autocomplete="username" aria-describedby="message" placeholder="you@example.com" required maxlength="254" /></div></div>
 <div class="field"><div class="field-heading"><label for="password">Password</label><button type="button" class="text-button" id="forgot-password">Forgot password?</button></div><div class="input-wrap password-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input id="password" name="password" data-regex="password" type="password" autocomplete="current-password" aria-describedby="message" placeholder="Enter your password" required /><button type="button" class="toggle" id="toggle-password" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m3 3 18 18"/></svg></button></div></div>
@@ -216,7 +216,7 @@ window.CampusPages = {
 </div>
 </section>
 </main>
-<dialog id="info-dialog"><button type="button" id="close-dialog" aria-label="Close">×</button><p class="eyebrow">LET’S GET YOU BACK IN</p><h2>Forgot your password?</h2><p>This is a frontend demonstration. Use a sample account and the password Campus123, or create a new account. No reset email is sent.</p><button type="button" class="submit" id="dismiss-dialog">Got it <span aria-hidden="true">→</span></button></dialog>
+<dialog id="info-dialog"><button type="button" id="close-dialog" aria-label="Close">×</button><p class="eyebrow">LET’S GET YOU BACK IN</p><h2>Forgot your password?</h2><p>Email password recovery is not available. If you are signed in, you can change your password from your profile.</p><button type="button" class="submit" id="dismiss-dialog">Got it <span aria-hidden="true">→</span></button></dialog>
 <script src="../../backend/wwwroot/js/api.js"></script><script src="../../backend/wwwroot/js/remote.js"></script><script src="../../backend/wwwroot/js/auth/login.js"></script>
 </body>
 </html>
@@ -259,7 +259,7 @@ window.CampusPages = {
             <section class="form-card register-card" aria-labelledby="register-title">
                 <p class="eyebrow">WELCOME TO CAMPUS MATE</p>
                 <h1 id="register-title">Create your <em>account.</em></h1>
-                <p class="sub">Let’s start with you. Who’s joining us?</p>
+
                 <ol class="register-progress" aria-label="Registration progress"><li aria-current="step"><span>1</span>About you</li><li><span>2</span>Your plans</li><li><span>3</span>Security</li></ol>
 <form id="register-form" novalidate>
 <div class="register-step" data-step="0">
@@ -502,7 +502,7 @@ window.CampusPages = {
         >
         <main class="feature-main"
             ><div id="feature-status" class="status-message" role="alert"></div
-            ><div id="feature-app"><p class="loading">Loading your next chapter…</p></div></main
+            ><div id="feature-app"><p class="loading">Loading…</p></div></main
         >
         <footer
             ><span
@@ -561,7 +561,7 @@ window.CampusPages = {
         >
         <main class="feature-main"
             ><div id="feature-status" class="status-message" role="alert"></div
-            ><div id="feature-app"><p class="loading">Loading your next chapter…</p></div></main
+            ><div id="feature-app"><p class="loading">Loading…</p></div></main
         >
         <footer
             ><span
@@ -620,7 +620,7 @@ window.CampusPages = {
         >
         <main class="feature-main"
             ><div id="feature-status" class="status-message" role="alert"></div
-            ><div id="feature-app"><p class="loading">Loading your next chapter…</p></div></main
+            ><div id="feature-app"><p class="loading">Loading…</p></div></main
         >
         <footer
             ><span
@@ -678,7 +678,7 @@ window.CampusPages = {
         >
         <main class="feature-main"
             ><div id="feature-status" class="status-message" role="alert"></div
-            ><div id="feature-app"><p class="loading">Loading your next chapter…</p></div></main
+            ><div id="feature-app"><p class="loading">Loading…</p></div></main
         >
         <footer
             ><span
@@ -736,7 +736,7 @@ window.CampusPages = {
         >
         <main class="feature-main"
             ><div id="feature-status" class="status-message" role="alert"></div
-            ><div id="feature-app"><p class="loading">Loading your next chapter…</p></div></main
+            ><div id="feature-app"><p class="loading">Loading…</p></div></main
         >
         <footer
             ><span
@@ -794,7 +794,7 @@ window.CampusPages = {
         >
         <main class="feature-main"
             ><div id="feature-status" class="status-message" role="alert"></div
-            ><div id="feature-app"><p class="loading">Loading your next chapter…</p></div></main
+            ><div id="feature-app"><p class="loading">Loading…</p></div></main
         >
         <footer
             ><span
@@ -852,7 +852,7 @@ window.CampusPages = {
         >
         <main class="feature-main"
             ><div id="feature-status" class="status-message" role="alert"></div
-            ><div id="feature-app"><p class="loading">Loading your next chapter…</p></div></main
+            ><div id="feature-app"><p class="loading">Loading…</p></div></main
         >
         <footer
             ><span
@@ -927,7 +927,7 @@ window.CampusPages = {
                 </div>
                 <h2 id="creator-name">Abdallah Mdalal</h2>
                 <p class="team-role">OWNER &amp; DEVELOPER</p>
-                <p class="creator-note">Bringing the idea to life, one thoughtful detail at a time.</p>
+
                 <a class="creator-email" href="mailto:abdallahmdalal@gmail.com">abdallahmdalal@gmail.com</a>
             </article>
         </section>
@@ -996,9 +996,8 @@ window.CampusPages = {
         ></header>
         <main class="feature-main information-main"
             ><header class="information-hero"
-                ><p class="eyebrow">CAMPUS MATE · YOUR NEXT CHAPTER</p
                 ><h1>Frequently asked questions</h1
-                ><p>A few useful answers before your next move.</p></header
+                ></header
             ><section class="information-section"
                 ><label class="field" for="faq-search"
                     >Search questions<input
@@ -1009,76 +1008,42 @@ window.CampusPages = {
                 ><div class="faq-list">
                     <details class="panel faq-item"
                         ><summary>Who can use Campus Mate?</summary
-                        ><p
-                            >Students, employees, interns, expatriates, and anyone exploring housing
-                            in Jordan. You can browse publicly; account actions require signing
-                            in.</p
-                        ></details
+                        ><p>Anyone looking for housing in Jordan. Browse homes without an account; sign in to apply or manage listings.</p></details
                     >
                     <details class="panel faq-item"
                         ><summary>How do I create an account?</summary
-                        ><p
-                            >Open <a href="../auth/register.html">Register</a>, choose tenant or
-                            property owner, and complete the form. In the demo, newly created
-                            accounts last only for the current session.</p
-                        ></details
+                        ><p>Choose tenant or property owner on the registration page and complete your details.</p></details
                     >
                     <details class="panel faq-item"
                         ><summary>Can I choose my roommate?</summary
-                        ><p
-                            >Yes. Choose someone on the Roommates page or in the rental request. You
-                            can rent alone or select a roommate yourself; compatibility scores do
-                            not make that choice for you. Use Book a meeting to request a video
-                            introduction; the other person accepts or declines the invitation.</p
-                        ></details
+                        ><p>Yes. Save a roommate, invite them to a meeting, or choose them when applying. They must accept a shared rental invitation.</p></details
                     >
                     <details class="panel faq-item" id="rental-flow"
                         ><summary>What happens after I request a rental?</summary
-                        ><p
-                            >The owner reviews the request. After approval, the tenant completes the
-                            agreement, inspection, direct arrangement confirmation, and move-in steps.
-                            Rent and deposits are agreed and paid directly to the landlord.</p
-                        ></details
+                        ><p>After landlord approval, complete the inspection, individual agreement acceptance, direct arrangement and key handover.</p></details
                     >
                     <details class="panel faq-item"
                         ><summary>Who pays Campus Mate, and how is rent paid?</summary
-                        ><p
-                            >Landlords pay JD 20 for each new property advertisement. Tenants browse
-                            for free and pay rent and deposits directly to their landlord. Campus Mate
-                            does not collect or verify rental payments or issue rent receipts. Listing
-                            fee payments in this frontend demo are simulated; no money is charged.</p
-                        ></details
+                        ><p>Property posting costs JD 20 and partial rental posting costs JD 5 before discounts. Rent and deposits are paid directly to the landlord. Posting fees use Stripe; Sandbox payments are tests.</p></details
                     >
                     <details class="panel faq-item"
-                        ><summary>Are the AI features connected to a real AI service?</summary
-                        ><p
-                            >In demo mode, the assistant and compatibility scores use local rules.
-                            They help illustrate the interface and do not analyze your photos or
-                            videos.</p
-                        ></details
+                        ><summary>How does the assistant work?</summary
+                        ><p>The assistant answers using the information your account can access. Optional AI advice is an estimate, not a guarantee.</p></details
                     >
                     <details class="panel faq-item"
-                        ><summary>Why do changes disappear after a refresh?</summary
-                        ><p
-                            >The demo keeps changes in page memory without LocalStorage or
-                            SessionStorage. A future connected backend will be responsible for
-                            saving account data.</p
-                        ></details
+                        ><summary>Are my changes saved?</summary
+                        ><p>Your account and rental records are saved when you use the connected application.</p></details
                     >
                     <details class="panel faq-item"
                         ><summary>How do I report a listing or ask for help?</summary
-                        ><p
-                            >Use the report action in the property's details for listing concerns.
-                            For general guidance, visit <a href="support.html">Support</a>.</p
-                        ></details
+                        ><p>Report an issue from the listing details, or contact Support.</p></details
                     ></div
                 ><p id="faq-empty" class="panel faq-empty" hidden
                     >No matching questions. Try a different search or
                     <a href="support.html">visit Support</a>.</p
                 ></section
             ><section class="panel information-section"
-                ><h2>Still have a question?</h2><p>Tell us what you are trying to do.</p
-                ><a class="primary" href="support.html">Get support ↗</a></section
+                ><h2>Still have a question?</h2><a class="primary" href="support.html">Get support ↗</a></section
             ></main
         >
         <footer
@@ -1390,7 +1355,7 @@ window.CampusPages = {
         >
         <main class="feature-main"
             ><div id="feature-status" class="status-message" role="alert"></div
-            ><div id="feature-app"><p class="loading">Loading your next chapter…</p></div></main
+            ><div id="feature-app"><p class="loading">Loading…</p></div></main
         >
         <footer
             ><span
@@ -1444,7 +1409,7 @@ window.CampusPages = {
         >
         <main class="feature-main"
             ><div id="feature-status" class="status-message" role="alert"></div
-            ><div id="feature-app"><p class="loading">Loading your next chapter…</p></div></main
+            ><div id="feature-app"><p class="loading">Loading…</p></div></main
         >
         <footer
             ><span
@@ -1468,9 +1433,7 @@ window.CampusPages = {
         ><script src="../../backend/wwwroot/js/navigation.js"></script
         ><meta charset="UTF-8" /><meta
             name="viewport"
-            content="width=device-width, initial-scale=1" /><title
-            >Privacy in this preview — Campus Mate</title
-        ><link rel="stylesheet" href="../../backend/wwwroot/css/public/privacy.css" /><link
+            content="width=device-width, initial-scale=1" /><title>Privacy — Campus Mate</title><link rel="stylesheet" href="../../backend/wwwroot/css/public/privacy.css" /><link
             rel="stylesheet"
             href="../../backend/wwwroot/css/shared/campus-theme.css" /><link
             rel="stylesheet"
@@ -1495,43 +1458,9 @@ window.CampusPages = {
         ></header>
         <main class="feature-main information-main"
             ><header class="information-hero"
-                ><p class="eyebrow">CAMPUS MATE · YOUR NEXT CHAPTER</p
-                ><h1>Privacy in this preview</h1
-                ><p>How the current frontend handles your demo information.</p></header
+                ><h1>Privacy</h1></header
             ><article class="panel policy-copy"
-                ><section
-                    ><h2>Temporary demo data</h2
-                    ><p
-                        >Account details, rental requests, meeting invitations, and other demo changes
-                        stay in browser page memory. This application does not use LocalStorage or
-                        SessionStorage. Refreshing the demo resets these changes.</p
-                    ></section
-                ><section
-                    ><h2>Photos and videos</h2
-                    ><p
-                        >Files you choose in demo mode are previewed through temporary browser URLs.
-                        They are not uploaded by the demo. In connected API mode, upload and account
-                        requests go to the configured backend.</p
-                    ></section
-                ><section
-                    ><h2>External content</h2
-                    ><p
-                        >Google Maps, external images, and web fonts load from their respective
-                        providers. Opening an external link takes you to that provider's website.</p
-                    ></section
-                ><section
-                    ><h2>Future connected service</h2
-                    ><p
-                        >Before a real service launches, its operator will need to publish the
-                        details of how backend data is handled. This page describes the current
-                        project preview.</p
-                    ></section
-                ><section
-                    ><h2>Questions</h2
-                    ><p
-                        >See <a href="support.html">Support</a> for help with this interface.</p
-                    ></section
-                ></article
+                ><section><h2>Account information</h2><p>Campus Mate stores your profile, housing preferences, requests and rental records to provide the service. Private records are limited to authorized accounts.</p></section><section><h2>Photos and videos</h2><p>Listing photos can be viewed with the published advertisement. Rental condition media is available to authorized rental participants.</p></section><section><h2>Face login</h2><p>Optional local face login stores an encrypted face template. Camera frames used for verification are not saved.</p></section><section><h2>External services</h2><p>Payments, maps, video meetings and other external content use their respective service providers.</p></section><section><h2>Questions</h2><p>Contact <a href="support.html">Support</a> about your account or information.</p></section></article
             ></main
         >
         <footer
@@ -1586,7 +1515,7 @@ window.CampusPages = {
         <main class="flow-main"
             ><div id="page-status" role="alert" class="status-message"></div
             ><div id="app" aria-live="polite"
-                ><p class="loading">Loading your next chapter…</p></div
+                ><p class="loading">Loading…</p></div
             ></main
         >
         <footer
@@ -1634,7 +1563,7 @@ window.CampusPages = {
         <main class="flow-main"
             ><div id="page-status" role="alert" class="status-message"></div
             ><div id="app" aria-live="polite"
-                ><p class="loading">Loading your next chapter…</p></div
+                ><p class="loading">Loading…</p></div
             ></main
         >
         <footer
@@ -1680,26 +1609,20 @@ window.CampusPages = {
         ></header>
         <main class="feature-main information-main"
             ><header class="information-hero"
-                ><p class="eyebrow">CAMPUS MATE · YOUR NEXT CHAPTER</p><h1>How can we help?</h1
-                ><p
-                    >Find an answer, get guidance on your rental journey, or try the support
-                    form.</p
+                ><h1>How can we help?</h1
                 ></header
             ><section class="information-section"
                 ><div class="information-grid"
                     ><article class="panel information-card"
                         ><h3>Quick answers</h3
-                        ><p>Learn about accounts, roommates, rental arrangements, and listing fees.</p
                         ><a class="secondary" href="faq.html">Read the FAQ ↗</a></article
                     ><article class="panel information-card"
                         ><h3>Rental guidance</h3
-                        ><p>Understand each step from choosing a home to moving in.</p
                         ><a class="secondary" href="faq.html#rental-flow"
                             >See rental steps ↗</a
                         ></article
                     ><article class="panel information-card"
                         ><h3>Account access</h3
-                        ><p>Sign in to follow your requests and access your account.</p
                         ><a class="secondary" href="../auth/login.html"
                             >Go to sign in ↗</a
                         ></article
@@ -1761,8 +1684,7 @@ window.CampusPages = {
                 ><aside class="panel"
                     ><h2>Before you write</h2
                     ><p
-                        >Include the screen you were using and the steps that led to the issue. Do
-                        not include passwords or payment card details.</p
+                        >Describe the screen and steps that led to the issue.</p
                     ><p
                         >For a listing concern, open the property's details and use its report
                         action. Video meetings are available in your account's Meetings
@@ -1794,9 +1716,7 @@ window.CampusPages = {
         ><script src="../../backend/wwwroot/js/navigation.js"></script
         ><meta charset="UTF-8" /><meta
             name="viewport"
-            content="width=device-width, initial-scale=1" /><title
-            >Using the project preview — Campus Mate</title
-        ><link rel="stylesheet" href="../../backend/wwwroot/css/public/terms.css" /><link
+            content="width=device-width, initial-scale=1" /><title>Terms of use — Campus Mate</title><link rel="stylesheet" href="../../backend/wwwroot/css/public/terms.css" /><link
             rel="stylesheet"
             href="../../backend/wwwroot/css/shared/campus-theme.css" /><link
             rel="stylesheet"
@@ -1821,55 +1741,9 @@ window.CampusPages = {
         ></header>
         <main class="feature-main information-main"
             ><header class="information-hero"
-                ><p class="eyebrow">CAMPUS MATE · YOUR NEXT CHAPTER</p
-                ><h1>Using the project preview</h1
-                ><p>What to expect while exploring Campus Mate.</p></header
+                ><h1>Terms of use</h1></header
             ><article class="panel policy-copy"
-                ><section
-                    ><h2>A frontend demonstration</h2
-                    ><p
-                        >The listings, compatibility scores, market figures, and demo accounts
-                        illustrate the project. Rental arrangements, listing fee confirmations, and support messages in
-                        demo mode do not create real transactions.</p
-                    ></section
-                ><section
-                    ><h2>Your account journey</h2
-                    ><p
-                        >Your signed-in role determines which pages and actions are available.
-                        Tenants choose their roommate and submit requests; owners review requests
-                        and manage their properties.</p
-                    ></section
-                ><section
-                    ><h2>Use sample information</h2
-                    ><p
-                        >Try the demo with sample account details. Avoid entering
-                        passwords used elsewhere or sensitive information in messages and
-                        uploads.</p
-                    ></section
-                ><section
-                    ><h2>Listing fees and direct rent payments</h2
-                    ><p>Landlords pay JD 20 for each new property advertisement before publication.
-                        Editing the same paid advertisement does not incur another posting fee.
-                        The fee does not guarantee a tenant or bypass listing review.</p
-                    ><p>Displayed rent is the landlord's asking price. The landlord and tenant
-                        agree the final rent, deposit, lease and payment method directly. Campus Mate
-                        does not collect, hold or verify rent or deposits and does not issue rental
-                        payment receipts. Listing fee confirmation is simulated in this preview.</p
-                    ></section
-                ><section
-                    ><h2>Connected operation</h2
-                    ><p
-                        >A future backend must provide real authentication, authorization, data
-                        storage, and landlord listing fee processing before the platform operates as a live
-                        service.</p
-                    ></section
-                ><section
-                    ><h2>Need help?</h2
-                    ><p
-                        >Read the <a href="faq.html">FAQ</a> or visit
-                        <a href="support.html">Support</a>.</p
-                    ></section
-                ></article
+                ><section><h2>Your account</h2><p>Use accurate account and property details. Your role determines which actions are available.</p></section><section><h2>Rental arrangements</h2><p>Inspect the property and review the current agreement before accepting. Each tenant accepts for themselves. Rent and deposits are agreed and paid directly with the landlord.</p></section><section><h2>Posting fees</h2><p>Property advertisements cost JD 20 and partial rental offers cost JD 5 before eligible discounts. Editing the same paid advertisement does not add a fee. Deleting an advertisement does not refund its posting fee. Payment does not bypass review or guarantee a tenant.</p></section><section><h2>Test payments</h2><p>Stripe Sandbox payments are tests and do not collect real money.</p></section><section><h2>Listings and reports</h2><p>Advertisements may require review. Report misleading listings from their details page.</p></section><section><h2>Need help?</h2><p>Visit <a href="support.html">Support</a> or the <a href="faq.html">FAQ</a>.</p></section></article
             ></main
         >
         <footer
@@ -1927,7 +1801,7 @@ window.CampusPages = {
         <main class="flow-main"
             ><div id="page-status" role="alert" class="status-message"></div
             ><div id="app" aria-live="polite"
-                ><p class="loading">Loading your next chapter…</p></div
+                ><p class="loading">Loading…</p></div
             ></main
         >
         <footer
@@ -1979,7 +1853,7 @@ window.CampusPages = {
         >
         <main class="feature-main"
             ><div id="feature-status" class="status-message" role="alert"></div
-            ><div id="feature-app"><p class="loading">Loading your next chapter…</p></div></main
+            ><div id="feature-app"><p class="loading">Loading…</p></div></main
         >
         <footer
             ><span
@@ -2036,7 +1910,7 @@ window.CampusPages = {
         >
         <main class="feature-main"
             ><div id="feature-status" class="status-message" role="alert"></div
-            ><div id="feature-app"><p class="loading">Loading your next chapter…</p></div></main
+            ><div id="feature-app"><p class="loading">Loading…</p></div></main
         >
         <footer
             ><span
@@ -2094,7 +1968,7 @@ window.CampusPages = {
         >
         <main class="feature-main"
             ><div id="feature-status" class="status-message" role="alert"></div
-            ><div id="feature-app"><p class="loading">Loading your next chapter…</p></div></main
+            ><div id="feature-app"><p class="loading">Loading…</p></div></main
         >
         <footer
             ><span
@@ -2153,8 +2027,7 @@ window.CampusPages = {
         <main>
             <div class="welcome">
                 <h1>Welcome back<span id="user-name"></span></h1>
-                <p>Homes and people that fit your budget, location, work and everyday life.</p
-                ><span class="preview">Sample rental & recommendations</span>
+                <span class="preview">Sample rental & recommendations</span>
             </div>
             <section class="rental" id="rental" aria-labelledby="rental-title" hidden>
                 <div class="rental-top">
@@ -2218,7 +2091,7 @@ window.CampusPages = {
                         <div class="section-heading">
                             <div>
                                 <h2>Recommended for you</h2>
-                                <p>Based on your budget, areas, and living preferences.</p>
+
                             </div>
                             <div class="filters" aria-label="Rental filters"
                                 ><button class="selected" data-period="All" aria-pressed="true"
@@ -2291,14 +2164,11 @@ window.CampusPages = {
                             ><span>Sweileh <b>160 JD</b></span
                             ><i class="market-width-medium"></i
                         ></div>
-                        <p class="note"
-                            >ⓘ Compare the space, location, and included bills when choosing a
-                            home.</p
-                        >
+
                     </section>
                     <section id="messages" class="card messages">
                         <h2>Stay connected</h2>
-                        <p>Book a video meeting with a landlord or your future roommate.</p>
+
                         <a class="secondary" href="messages.html">View meetings ↗</a>
                     </section>
                 </aside>
@@ -2361,7 +2231,7 @@ window.CampusPages = {
         <main class="flow-main"
             ><div id="page-status" role="alert" class="status-message"></div
             ><div id="app" aria-live="polite"
-                ><p class="loading">Loading your next chapter…</p></div
+                ><p class="loading">Loading…</p></div
             ></main
         >
         <footer
@@ -2403,7 +2273,7 @@ window.CampusPages = {
     <main class="feature-main">
         <div id="feature-status" class="status-message" role="alert"></div>
         <div id="feature-app">
-            <p class="loading">Loading your next chapter…</p>
+            <p class="loading">Loading…</p>
         </div>
     </main>
     <footer><span><strong>Campus Mate</strong> · © <span id="year"></span> · Good spaces. Better
@@ -2457,7 +2327,7 @@ window.CampusPages = {
         <main class="flow-main"
             ><div id="page-status" role="alert" class="status-message"></div
             ><div id="app" aria-live="polite"
-                ><p class="loading">Loading your next chapter…</p></div
+                ><p class="loading">Loading…</p></div
             ></main
         >
         <footer
@@ -2509,9 +2379,9 @@ window.CampusPages = {
         <main>
             <div class="heading">
                 <div>
-                    <p class="eyebrow">STEP 02 / MAKE IT YOURS</p>
-                    <h1><span class="preference-heading-intro">Your space.</span> <em>Your preferences.</em></h1>
-                    <p>Tell us how you live. Build a profile for your next home and roommate.</p>
+
+                    <h1>Housing preferences</h1>
+
                 </div>
                 <div class="actions"><button type="reset" form="preferences-form" class="outline">Reset &#8634;</button></div>
             </div>
@@ -2527,7 +2397,7 @@ window.CampusPages = {
                             ><span>01</span>
                             <div>
                                 <h2 id="preference-title-1" tabindex="-1">Budget & location</h2>
-                                <p>Where you want to live, and what works for your budget.</p>
+
                             </div>
                         </div>
                         <fieldset>
@@ -2572,10 +2442,7 @@ window.CampusPages = {
                                 value="University of Jordan"
                                 maxlength="100"
                                 required
-                            /><small
-                                >Used in your sample housing profile. Commute estimates are
-                                illustrative.</small
-                            >
+                            /><small>Travel times are estimates.</small>
                         </div>
                         <div class="field"
                             ><label for="commute">Preferred maximum commute</label
@@ -2836,7 +2703,7 @@ window.CampusPages = {
                             <button type="button" class="primary" id="preference-next" disabled>Next &rarr;</button>
                         </div>
                     </div>
-                    <p class="preference-skip-note">Skip keeps your saved choices, or the default choices for a new profile.</p>
+                    <p class="preference-skip-note">Skip keeps your current choices.</p>
                 </form>
                 <aside>
                     <section class="summary">
@@ -2854,10 +2721,7 @@ window.CampusPages = {
                         <div class="summary-row"
                             ><span>Commute preference</span><strong id="summary-commute"></strong
                         ></div>
-                        <small
-                            >Sample matching scores update from these preferences. Commute estimates
-                            are illustrative.</small
-                        >
+
                     </section>
                     <section class="inspiration"
                         ><img
@@ -2928,7 +2792,7 @@ window.CampusPages = {
         >
         <main class="feature-main"
             ><div id="feature-status" class="status-message" role="alert"></div
-            ><div id="feature-app"><p class="loading">Loading your next chapter…</p></div></main
+            ><div id="feature-app"><p class="loading">Loading…</p></div></main
         >
         <footer
             ><span
@@ -2985,7 +2849,7 @@ window.CampusPages = {
         <main class="flow-main"
             ><div id="page-status" role="alert" class="status-message"></div
             ><div id="app" aria-live="polite"
-                ><p class="loading">Loading your next chapter…</p></div
+                ><p class="loading">Loading…</p></div
             ></main
         >
         <footer
@@ -3037,7 +2901,7 @@ window.CampusPages = {
         <main class="flow-main"
             ><div id="page-status" role="alert" class="status-message"></div
             ><div id="app" aria-live="polite"
-                ><p class="loading">Loading your next chapter…</p></div
+                ><p class="loading">Loading…</p></div
             ></main
         >
         <footer
@@ -3088,7 +2952,7 @@ window.CampusPages = {
         <main class="flow-main"
             ><div id="page-status" role="alert" class="status-message"></div
             ><div id="app" aria-live="polite"
-                ><p class="loading">Loading your next chapter…</p></div
+                ><p class="loading">Loading…</p></div
             ></main
         >
         <footer
@@ -3130,10 +2994,9 @@ window.CampusPages = {
     <template id="roommates-page-template">
         <div class="section-intro">
             <div>
-                <p class="eyebrow">CAMPUS MATE · YOUR NEXT CHAPTER</p>
+
                 <h1>Find your kind of people</h1>
-                <p>Compatible routines, shared budgets and a comfortable place to call
-                    home.</p>
+
             </div><a class="secondary" href="preferences.html">Edit preferences</a>
         </div>
         <p class="sample-note">Compatibility uses your preferences and browser rules. These are sample people;
@@ -3155,7 +3018,7 @@ window.CampusPages = {
     <main class="feature-main">
         <div id="feature-status" class="status-message" role="alert"></div>
         <div id="feature-app">
-            <p class="loading">Loading your next chapter…</p>
+            <p class="loading">Loading…</p>
         </div>
     </main>
     <footer><span><strong>Campus Mate</strong> · © <span id="year"></span> · Good spaces. Better

@@ -620,3 +620,25 @@ test('admin profile edits ignore work and study fields', async () => {
     assert.equal(api.user().occupation, before.occupation);
     assert.equal(api.user().destination, before.destination);
 });
+
+test('room offers reserve awaiting-payment dates, allow another room and adjacent dates, and release deleted offers', async () => {
+    const { api, state, today } = setup();
+    const rental = await activate(api, today);
+    const day = offset => { const d = new Date(today + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + offset); return d.toISOString().slice(0, 10); };
+    const body = { rentalId: rental.id, roomNumber: 1, occupancy: 'private', startDate: day(1), endDate: day(11), price: 12, notes: 'Room offer' };
+    const first = await api.createSubletListing(body);
+    assert.equal(first.status, 'awaiting-fee');
+    assert.throws(() => api.createSubletListing({...body, startDate:day(9), endDate:day(10)}), /overlapping/);
+    assert.throws(() => api.createSubletListing({...body, occupancy:'shared'}), /overlapping/);
+    assert.throws(() => api.createSubletListing({...body, roomNumber:99}), /room/i);
+    const second = await api.createSubletListing({...body, roomNumber:2});
+    const adjacent = await api.createSubletListing({...body, startDate:day(11), endDate:day(15)});
+    assert.throws(() => api.editSubletListing(adjacent.id, {price:12, startDate:day(10), endDate:day(15), duration:5}), /overlapping/);
+    api.editSubletListing(first.id, {price:12, startDate:day(1), endDate:day(11), duration:10, notes:'Same dates are allowed for this offer'});
+    api.deleteSubletListing(first.id);
+    const replacement = await api.createSubletListing(body);
+    assert.notEqual(replacement.id, first.id);
+    assert.equal(second.roomNumber, 2);
+    state.subletListings.push({...replacement, id:'legacy-overlap'});
+    assert.throws(() => api.paySubletListingFee(replacement.id), /overlapping/);
+});

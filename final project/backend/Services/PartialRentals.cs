@@ -7,6 +7,15 @@ namespace CampusMate.Services;
 
 public sealed partial class CampusService
 {
+    async Task<bool> RoomOfferConflict(string id, string rentalId, int room, DateOnly start, DateOnly end)
+    {
+        var propertyId = await db.Rentals.Where(r => r.Id == rentalId)
+            .Join(db.RentalRequests, r => r.RequestId, q => q.Id, (r, q) => q.PropertyId).SingleAsync();
+        return await db.PartialOffers.AnyAsync(o => o.Id != id && o.RoomNumber == room
+            && (o.Status == "awaiting-fee" || o.Status == "published") && o.StartDate < end && o.EndDate > start
+            && db.Rentals.Any(r => r.Id == o.RentalId && r.Status == "active"
+                && db.RentalRequests.Any(q => q.Id == r.RequestId && q.PropertyId == propertyId)));
+    }
     async Task<PartialOffer> Offer(string id, bool owner = false)
     {
         var o = await db.PartialOffers.SingleOrDefaultAsync(x => x.Id == id); Need(o is not null, "Room offer not found.", 404);
@@ -46,7 +55,7 @@ public sealed partial class CampusService
         Need(start >= Today && start >= req.StartDate && end <= rental.EndDate && end.DayNumber - start.DayNumber is >= 1 and <= 30, "Choose a 1-30 day range inside your active rental.", 400);
         var room = b.ContainsKey("roomNumber") ? Integer(b, "roomNumber", 1, snapshot["beds"]!.GetValue<int>()) : o.RoomNumber;
         var occupancy = b.ContainsKey("occupancy") ? Choice(b, "occupancy", "private", "shared") : o.Occupancy;
-        Need(!await db.PartialOffers.AnyAsync(x => x.Id != o.Id && x.RentalId == o.RentalId && x.RoomNumber == room && x.Status == "published" && x.StartDate < end && x.EndDate > start), "Another published offer overlaps these room dates.");
+        Need(!await RoomOfferConflict(o.Id, o.RentalId, room, start, end), "This room already has an offer for overlapping dates, including offers awaiting payment. Choose another room or different dates.");
         if (await db.PartialRequests.AnyAsync(q => q.ListingId == o.Id && q.Status == "approved")) Need(price == o.Price && start == o.StartDate && end == o.EndDate && room == o.RoomNumber && occupancy == o.Occupancy, "Price, dates and room are locked after an accepted request.");
         o.StartDate = start; o.EndDate = end; o.Price = price; o.RoomNumber = room; o.Occupancy = occupancy; o.Notes = Text(b, "notes", 500, false);
     }

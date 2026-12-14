@@ -49,12 +49,12 @@
         `<span class="score-pill">${match.score}% compatibility</span><div class="score-reasons">${match.reasons.map((r) => `<span class="${r.matched ? 'matched' : ''}">${r.matched ? '✓' : '○'} ${esc(r.text)}</span>`).join('')}</div>`;
     const heading = (title, copy, action = '') => {
         document.title = title + ' — Campus Mate';
-        return `<div class="section-intro"><div><p class="eyebrow">CAMPUS MATE · YOUR NEXT CHAPTER</p><h1>${esc(title)}</h1><p>${esc(copy)}</p></div>${action}</div>`;
+        return `<div class="section-intro"><div><h1>${esc(title)}</h1></div>${action}</div>`;
     };
     const empty = (copy, action = '') =>
         `<section class="panel empty-feature"><h2>${esc(copy)}</h2>${action}</section>`;
     const stats = (items) =>
-        `<div class="stats-grid">${items.map(([label, value, note]) => `<div class="stat-card"><span>${esc(label)}</span><strong>${esc(value)}</strong><small>${esc(note || (api.isDemo ? 'In this preview session' : 'Saved in your account'))}</small></div>`).join('')}</div>`;
+        `<div class="stats-grid">${items.map(([label, value, note]) => `<div class="stat-card"><span>${esc(label)}</span><strong>${esc(value)}</strong>${note ? `<small>${esc(note)}</small>` : ''}</div>`).join('')}</div>`;
     // Keep validation and async error handling consistent across page forms.
     function form(id, onSubmit) {
         const element = document.getElementById(id);

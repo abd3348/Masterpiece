@@ -18,6 +18,14 @@ public sealed class BillingController(CampusService s) : Controller
     public async Task<IActionResult> StripeStatus(string id) => Ok(await s.StripePaymentStatus(id));
     [HttpPost("api/billing/stripe/embedded/{id}")]
     public async Task<IActionResult> EmbeddedSession(string id) => Ok(await s.StripeEmbeddedSession(id));
+    [HttpGet("api/billing/methods/{id}")]
+    public async Task<IActionResult> Methods(string id) => Ok(await s.CheckoutMethods(id));
+    [HttpPost("api/billing/cliq/start/{id}")]
+    public async Task<IActionResult> StartCliq(string id) => Ok(await s.StartCliq(id));
+    [HttpPost("api/billing/cliq/status/{id}")]
+    public async Task<IActionResult> CliqStatus(string id) => Ok(await s.CliqStatus(id));
+    [HttpPost("api/billing/cliq/complete-test/{id}")]
+    public async Task<IActionResult> CompleteCliqTest(string id) => Ok(await s.CompleteCliqTest(id));
     [HttpGet("billing/stripe/return")]
     public IActionResult StripeReturn() => View("StripeReturn");
     [HttpGet("billing/stripe/checkout/{id}")]

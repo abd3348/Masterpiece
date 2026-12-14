@@ -116,7 +116,6 @@ export async function mountProfile(container) {
     section.className = 'panel face-profile';
     section.innerHTML = `<h2>Face login</h2>
         <p>${data.enrolled ? 'Your face is registered for this account.' : 'Register your face to sign in with your email and camera.'}</p>
-        <p class="form-help">Local face login uses camera movement checks. Password sign-in is always available.</p>
         <div class="row-actions"><button type="button" class="secondary" data-enroll-face>${data.enrolled ? 'Register face again' : 'Register face'}</button>
         ${data.enrolled ? '<button type="button" class="secondary danger" data-remove-face>Remove face</button>' : ''}</div>
         <p class="face-profile-status" role="status"></p>`;

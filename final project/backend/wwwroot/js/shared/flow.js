@@ -34,11 +34,11 @@
     };
     Object.assign(labels, {draft:'Invitation needs attention', 'waiting-roommate':'Waiting for roommate', agreement:'Each tenant must accept', confirmed:'Confirmed · awaiting keys'});
     const demo = api.isDemo
-        ? '<p class="demo-label">Preview session · Changes reset on refresh. Rent and deposits are paid directly to the landlord.</p>'
-        : '<p class="demo-label">CONNECTED API</p>';
+        ? '<p class="demo-label">Demo preview</p>'
+        : '';
     function heading(title, subtitle = '') {
         document.title = title + ' — Campus Mate';
-        return `<div class="breadcrumb"><a href="${window.CampusRoutes.href(api.state.currentUser ? window.CampusAccess.dashboard(api.user().role) : 'public/index.html', api.user().role)}">Home</a> / ${esc(title)}</div>${demo}<div class="page-heading"><div><h1>${esc(title)}</h1><p>${esc(subtitle)}</p></div></div>`;
+        return `<div class="breadcrumb"><a href="${window.CampusRoutes.href(api.state.currentUser ? window.CampusAccess.dashboard(api.user().role) : 'public/index.html', api.user().role)}">Home</a> / ${esc(title)}</div>${demo}<div class="page-heading"><div><h1>${esc(title)}</h1></div></div>`;
     }
     function progress(r) {
         if (r.workflowVersion >= 2) {

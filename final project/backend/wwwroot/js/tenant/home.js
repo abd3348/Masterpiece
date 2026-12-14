@@ -340,7 +340,7 @@
         (api.isDemo ? 'Frontend demo · ' : 'Connected account · ') + 'Matching uses your preferences';
     const roommatesSection = document.getElementById('roommates');
     roommatesSection.innerHTML =
-        '<div class="section-heading"><div><h2>Roommates for you</h2><p>Compatibility based on budget, sleep, work, noise, cleanliness and smoking.</p></div><a href="roommates.html">Explore people ↗</a></div>' +
+        '<div class="section-heading"><div><h2>Roommates for you</h2></div><a href="roommates.html">Explore people ↗</a></div>' +
         api.state.roommates
             .filter(person=>person.userId!==api.user().id)
             .map((person) => ({ person, match: api.roommateMatch(person) }))
@@ -364,7 +364,7 @@
     document.querySelector('.layout')?.after(roommatesSection);
     const messagesPanel = document.getElementById('messages');
     messagesPanel.innerHTML =
-        '<h2>Stay connected</h2><p>Book a video meeting with a landlord or your future roommate.</p><a class="secondary" href="messages.html">View meetings ↗</a>';
+        '<h2>Stay connected</h2><a class="secondary" href="messages.html">View meetings ↗</a>';
 })().catch((error) => {
     const message = document.createElement('p');
     message.className = 'note';

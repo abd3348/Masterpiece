@@ -21,3 +21,15 @@ button { color: #173d36; background: #e8eee3; border: 1px solid #cfd7c8; }
 #embedded-payment h2 { margin-top: 0; font: 400 24px/1.3 Georgia, serif; }
 #checkout-status { font-size: 14px; color: #68756f; }
 #stripe-checkout { min-height: 120px; margin: 20px -12px 0; }
+.payment-methods { border: 0; padding: 0; margin: 0 0 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.payment-methods legend { margin-bottom: 12px; font-weight: 600; }
+.payment-methods label { display: flex; gap: 10px; align-items: center; border: 1px solid #cfd7c8; border-radius: 14px; padding: 16px 12px; cursor: pointer; }
+.payment-methods label:has(input:checked) { background: #e8eee3; border-color: #173d36; }
+.payment-methods input { accent-color: #173d36; }
+.payment-methods strong, .payment-methods small { display: block; }
+.payment-methods small { color: #68756f; font-size: 12px; }
+.payment-methods:disabled label { cursor: default; }
+button:disabled { opacity: .6; cursor: wait; }
+#cliq-details dd { white-space: normal; overflow-wrap: anywhere; }
+#cliq-panel p { color: #68756f; font-size: 14px; }
+@media (max-width: 420px) { .payment-methods { grid-template-columns: 1fr; } }

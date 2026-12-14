@@ -31,6 +31,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     public DbSet<FeeCampaign> FeeCampaigns => Set<FeeCampaign>();
     public DbSet<PaymentEvent> PaymentEvents => Set<PaymentEvent>();
     public DbSet<StripeCheckoutAttempt> StripeCheckoutAttempts => Set<StripeCheckoutAttempt>();
+    public DbSet<JoPaccAttempt> JoPaccAttempts => Set<JoPaccAttempt>();
     public DbSet<Meeting> Meetings => Set<Meeting>();
     public DbSet<RoommateContact> RoommateContacts => Set<RoommateContact>();
     public DbSet<Report> Reports => Set<Report>();
@@ -39,6 +40,22 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     public DbSet<ActivityEntry> Activity => Set<ActivityEntry>();
     protected override void OnModelCreating(ModelBuilder model)
     {
+        model.Entity<JoPaccAttempt>(e =>
+        {
+            e.ToTable("JoPaccAttempts"); e.HasKey(a => a.Id);
+            e.Property(a => a.Id).HasMaxLength(64); e.Property(a => a.FeeId).HasMaxLength(64);
+            e.Property(a => a.UserId).HasMaxLength(64); e.Property(a => a.CheckoutAttemptId).HasMaxLength(64);
+            e.Property(a => a.State).HasMaxLength(20); e.Property(a => a.MessageId).HasMaxLength(200);
+            e.Property(a => a.InstructionId).HasMaxLength(200); e.Property(a => a.ProviderStatus).HasMaxLength(100);
+            e.Property(a => a.ConfirmationId).HasMaxLength(200);
+            e.HasIndex(a => a.ConfirmationId).IsUnique().HasFilter("[ConfirmationId] IS NOT NULL");
+            e.Property(a => a.JodAmount).HasPrecision(12, 3);
+            e.HasIndex(a => a.FeeId).IsUnique().HasFilter("[IsOpen] = 1");
+            e.HasIndex(a => a.MessageId).IsUnique().HasFilter("[MessageId] IS NOT NULL");
+            e.HasOne<ListingFee>().WithMany().HasForeignKey(a => a.FeeId).OnDelete(DeleteBehavior.NoAction);
+            e.HasOne<UserAccount>().WithMany().HasForeignKey(a => a.UserId).OnDelete(DeleteBehavior.NoAction);
+            e.HasOne<StripeCheckoutAttempt>().WithMany().HasForeignKey(a => a.CheckoutAttemptId).OnDelete(DeleteBehavior.NoAction);
+        });
         model.Entity<StripeCheckoutAttempt>(e =>
         {
             e.ToTable("StripeCheckoutAttempts");

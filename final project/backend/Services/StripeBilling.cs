@@ -36,14 +36,14 @@ public sealed partial class CampusService
             await db.Entry(rental).ReloadAsync();
             Need(offer.Status == "awaiting-fee" && rental.Status == "active" && rental.MoveInComplete,
                 "This room offer is no longer awaiting a publishing fee.");
-            Need(!await db.PartialOffers.AnyAsync(o => o.Id != offer.Id && o.RentalId == offer.RentalId
-                && o.RoomNumber == offer.RoomNumber && o.Status == "published" && o.StartDate < offer.EndDate && o.EndDate > offer.StartDate),
-                "Another room offer overlaps these dates.");
+            Need(!await RoomOfferConflict(offer.Id, offer.RentalId, offer.RoomNumber, offer.StartDate, offer.EndDate),
+                "This room already has an overlapping offer, including offers awaiting payment. Edit or delete the duplicate offer before paying.");
         }
     }
-    async Task<object> StripeCheckout(string feeId)
+    async Task<object> StripeCheckout(string feeId, string? selectionId = null)
     {
         stripe.RequireConfigured();
+        Need(!stripe.LiveMode, "Both payment methods must remain in test mode.", 503);
         stripe.PublishableKey();
         var origin = stripe.ReturnOrigin();
         var token = accessor.HttpContext!.RequestAborted;
@@ -59,15 +59,18 @@ public sealed partial class CampusService
                 await db.Entry(fee).ReloadAsync();
                 Need(fee.Status != "paid", "This publishing fee is already paid.");
                 await RequireFeeTarget(fee);
-                var existing = await db.StripeCheckoutAttempts.Where(a => a.FeeId == feeId && (a.State == "creating" || a.State == "open"))
+                Need(!await db.JoPaccAttempts.AnyAsync(a => a.FeeId == feeId && a.IsOpen),
+                    "A CliQ request is pending. Resolve it before starting a Stripe payment.", 409);
+                var existing = await db.StripeCheckoutAttempts.Where(a => a.FeeId == feeId && (a.State == "creating" || a.State == "open" || a.Id == selectionId && a.State == "selection"))
                     .OrderByDescending(a => a.CreatedAt).FirstOrDefaultAsync();
                 if (existing is not null)
                 {
                     Need(existing.UserId == user.Id && existing.LiveMode == stripe.LiveMode,
                         "An earlier checkout needs reconciliation before creating another one.");
-                    Need(existing.SessionId is not null || existing.CreatedAt > DateTimeOffset.UtcNow.AddHours(-23),
+                    Need(existing.State == "selection" || existing.SessionId is not null || existing.CreatedAt > DateTimeOffset.UtcNow.AddHours(-23),
                         "An earlier payment attempt needs administrator reconciliation before retrying.");
                     attempt = existing;
+                    if (attempt.State == "selection") attempt.State = "creating";
                 }
                 else
                 {
@@ -154,7 +157,7 @@ public sealed partial class CampusService
                 fee.ProviderPaymentId = session.Id;
                 fee.Simulated = !session.Livemode;
                 attempt.State = "paid";
-                await PublishAfterStripePayment(fee);
+                await PublishAfterListingPayment(fee);
                 db.Activity.Add(new ActivityEntry { ActorId = attempt.UserId, Text = "Stripe publishing fee confirmed: " + fee.Id });
             }
         }
@@ -167,19 +170,21 @@ public sealed partial class CampusService
         await Save();
         await transaction.CommitAsync();
     }
-    async Task PublishAfterStripePayment(ListingFee fee)
+    async Task PublishAfterListingPayment(ListingFee fee)
     {
         if (fee.PropertyId is int id)
         {
             var home = await Property(id);
+            await db.Entry(home).ReloadAsync();
             UpdateListingVisibility(home, fee);
         }
         else
         {
             var offer = await db.PartialOffers.SingleAsync(o => o.Id == fee.PartialOfferId);
             var rental = await db.Rentals.SingleAsync(r => r.Id == offer.RentalId);
-            var conflict = await db.PartialOffers.AnyAsync(o => o.Id != offer.Id && o.RentalId == offer.RentalId
-                && o.RoomNumber == offer.RoomNumber && o.Status == "published" && o.StartDate < offer.EndDate && o.EndDate > offer.StartDate);
+            await db.Entry(offer).ReloadAsync();
+            await db.Entry(rental).ReloadAsync();
+            var conflict = await RoomOfferConflict(offer.Id, offer.RentalId, offer.RoomNumber, offer.StartDate, offer.EndDate);
             if (offer.Status == "awaiting-fee" && rental.Status == "active" && rental.MoveInComplete && offer.EndDate > Today && !conflict)
                 offer.Status = "published";
             // Record the payment even if the offer was deleted or its rental ended during Checkout.
@@ -213,7 +218,7 @@ public sealed partial class CampusService
             discount = fee.DiscountPercent, chargeAmount = attempt.ChargeAmount / 100m,
             chargeCurrency = attempt.ChargeCurrency.ToUpperInvariant(), rate = attempt.ConversionRate,
             testMode = !attempt.LiveMode,
-            canPay = fee.Status == "unpaid" && attempt.State is "open" or "expired" or "creating",
+            canPay = fee.Status == "unpaid" && attempt.State is "selection" or "open" or "expired" or "creating",
             attemptId = attempt.Id,
             returnUrl = "/#" + Uri.EscapeDataString(fee.PropertyId is not null ? "landlord/dashboard.html" : "tenant/sublets.html")
         };
@@ -225,7 +230,7 @@ public sealed partial class CampusService
         var fee = await FeeFor(original!.FeeId);
         if (fee.Status == "paid")
             return new { completed = true, attemptId = original.Id };
-        var next = System.Text.Json.JsonSerializer.SerializeToElement(await StripeCheckout(fee.Id));
+        var next = System.Text.Json.JsonSerializer.SerializeToElement(await StripeCheckout(fee.Id, id));
         var nextUrl = next.GetProperty("checkoutUrl").GetString()!;
         var local = new Uri(nextUrl);
         if (local.AbsolutePath != "/billing/stripe/checkout/" + id)

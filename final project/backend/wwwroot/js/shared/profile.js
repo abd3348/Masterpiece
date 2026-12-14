@@ -51,7 +51,7 @@
         });
         if (['tenant', 'landlord'].includes(me.role)) {
             const requests = await api.getNegotiations();
-            app.insertAdjacentHTML('beforeend', `<details class="panel" id="negotiated-rent"><summary>Agreed rental price</summary><p>Record the rent discussed with your landlord. A proposed price becomes effective after the landlord confirms it, before the arrangement is confirmed. A changed price resets earlier approvals. Rent and deposits are paid directly.</p><div id="rent-proposals"></div><p id="rent-proposal-status" role="status"></p></details>`);
+            app.insertAdjacentHTML('beforeend', `<details class="panel" id="negotiated-rent"><summary>Agreed rental price</summary><p>The landlord must confirm a new rent. Changing the rent resets earlier approvals.</p><div id="rent-proposals"></div><p id="rent-proposal-status" role="status"></p></details>`);
             const money = (value) => 'JD ' + Number(value).toLocaleString('en-JO');
             document.getElementById('rent-proposals').innerHTML = requests.length ? requests.map((r) => {
                 const n = r.negotiation;

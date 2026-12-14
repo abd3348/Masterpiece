@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CampusMate.Services;
 
-public sealed partial class CampusService(AppDbContext db, PasswordHasher<UserAccount> hasher, IHttpContextAccessor accessor, IConfiguration config, IWebHostEnvironment env, OllamaAiService ai, StripeGateway stripe)
+public sealed partial class CampusService(AppDbContext db, PasswordHasher<UserAccount> hasher, IHttpContextAccessor accessor, IConfiguration config, IWebHostEnvironment env, OllamaAiService ai, StripeGateway stripe, JoPaccGateway jopacc)
 {
     static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
     public static string Id() => Guid.NewGuid().ToString("N");

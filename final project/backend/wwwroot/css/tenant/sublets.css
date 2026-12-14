@@ -12,3 +12,16 @@
 .offer-editor output { display:block; padding:12px 0; font-weight:600; }
 .field-error { color:#a22d28; }
 @media(max-width:600px) { .offer-editor { padding:20px; } .offer-editor .form-grid { grid-template-columns:1fr; } }
+.offer-delete-dialog { width:min(480px,calc(100vw - 32px)); }
+.offer-delete-dialog h2 { margin-top:0; }
+.offer-delete-dialog .row-actions { justify-content:flex-end; gap:12px; margin-top:24px; }
+.offer-delete-dialog .danger { background:#f8e3dc; color:#a62720; border-color:#e6b9af; }
+.offer-delete-dialog [role="alert"] { color:#a62720; }
+#sublet-create .offer-form-alert { display:flex; align-items:flex-start; gap:12px; margin:18px 0 0; padding:16px 18px; border:1px solid #e9b7b1; border-inline-start:4px solid #b7352e; border-radius:14px; background:#fff1ee; color:#902d27; }
+#sublet-create .offer-form-alert[hidden] { display:none; }
+#sublet-create .offer-alert-icon { display:grid; place-items:center; flex:0 0 22px; height:22px; border:1.5px solid currentColor; border-radius:50%; font-size:14px; font-weight:700; line-height:1; margin-top:1px; }
+#sublet-create .offer-form-alert strong { display:block; margin-bottom:4px; color:inherit; font-size:14px; }
+#sublet-create .offer-form-alert p { margin:0; color:inherit; font-size:13px; line-height:1.65; }
+#sublet-create [aria-invalid='true'] { border-color:#b7352e; }
+#sublet-create .offer-form-alert:focus-visible { outline:2px solid #b7352e; outline-offset:3px; }
+html[data-theme='dark'] #sublet-create .offer-form-alert { background:#382522; border-color:#87534b; border-inline-start-color:#f39e90; color:#ffc2b8; }

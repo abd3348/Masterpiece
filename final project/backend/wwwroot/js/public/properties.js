@@ -17,7 +17,7 @@
                 )
                 .join(
                     ''
-                )}<p>Explore housing for study, work, training and a new chapter.</p><a href="market.html">View rental market ↗</a></section></div>`;
+                )}<a href="market.html">View rental market ↗</a></section></div>`;
         const get = (id) => document.getElementById(id).value;
         function render() {
             const query = get('filter-query').toLowerCase().trim(),

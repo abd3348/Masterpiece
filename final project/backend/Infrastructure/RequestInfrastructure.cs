@@ -48,7 +48,8 @@ public sealed class WriteTransactionFilter(AppDbContext db) : IAsyncActionFilter
         // Stripe operations persist a checkout attempt before making external calls,
         // then acquire this same database lock again to reconcile the result.
         var stripeManaged = path == "/api/billing/stripe/webhook" || path.EndsWith("/listing-fee/checkout")
-            || path.StartsWith("/api/billing/stripe/embedded/", StringComparison.OrdinalIgnoreCase);
+            || path.StartsWith("/api/billing/stripe/embedded/", StringComparison.OrdinalIgnoreCase)
+            || path.StartsWith("/api/billing/cliq/", StringComparison.OrdinalIgnoreCase);
         if (HttpMethods.IsGet(context.HttpContext.Request.Method) || HttpMethods.IsHead(context.HttpContext.Request.Method) || readOnlyAi || stripeManaged) { await next(); return; }
         await using var tx = await db.Database.BeginTransactionAsync(IsolationLevel.Serializable);
         await db.Database.ExecuteSqlRawAsync("DECLARE @r int; EXEC @r = sys.sp_getapplock @Resource=N'CampusMate:write', @LockMode='Exclusive', @LockOwner='Transaction', @LockTimeout=15000; IF @r < 0 THROW 51000, 'Could not acquire application lock', 1;");

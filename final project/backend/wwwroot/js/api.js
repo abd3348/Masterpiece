@@ -599,8 +599,8 @@
                 fail('The offer dates must stay inside your active rental dates.');
             if (!Number.isInteger(duration) || duration < 1 || duration > 30)
                 fail('Short-term stays must be between 1 and 30 days.');
-            if (state.subletListings.some((item) => item.propertyId === source.id && item.roomNumber === roomNumber && item.status === 'published' && startDate < item.endDate && endDateValue > item.startDate))
-                fail('This room already has a published offer during part of those dates.');
+            if (state.subletListings.some((item) => item.propertyId === source.id && item.roomNumber === roomNumber && ['awaiting-fee', 'published'].includes(item.status) && startDate < item.endDate && endDateValue > item.startDate))
+                fail('This room already has an overlapping offer, including offers awaiting payment.');
             if (!Number.isFinite(Number(data.price)) || Number(data.price) <= 0)
                 fail('Enter a valid daily price.');
             const listing = {
@@ -629,6 +629,10 @@
             const listing = state.subletListings.find((item) => item.id === key);
             if (!listing || listing.tenantId !== user().id) fail('Choose one of your own room offers.');
             if (listing.fee.status === 'paid') fail('This room offer fee is already paid.');
+            if (state.subletListings.some(item => item.id !== listing.id && item.propertyId === listing.propertyId
+                && item.roomNumber === listing.roomNumber && ['awaiting-fee', 'published'].includes(item.status)
+                && listing.startDate < item.endDate && listing.endDate > item.startDate))
+                fail('Edit or delete the overlapping offer before paying.');
             listing.fee = { amount: 5, currency: 'JOD', status: 'paid', simulated: true, date: new Date().toISOString() };
             listing.status = 'published';
             log('Simulated room offer fee: JD 5 for ' + listing.propertyTitle);
@@ -654,6 +658,10 @@
             if (state.subletRequests.some((item) => item.listingId === key && item.status === 'approved') &&
                 (price !== listing.price || startDate !== listing.startDate || endDateValue !== listing.endDate))
                 fail('Price and dates are locked because this offer has an accepted request.');
+            if (state.subletListings.some(item => item.id !== listing.id && item.propertyId === listing.propertyId
+                && item.roomNumber === listing.roomNumber && ['awaiting-fee', 'published'].includes(item.status)
+                && startDate < item.endDate && endDateValue > item.startDate))
+                fail('This room already has an overlapping offer, including offers awaiting payment.');
             listing.duration = duration;
             listing.price = price;
             listing.startDate = startDate;

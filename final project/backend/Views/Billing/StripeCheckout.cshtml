@@ -1,4 +1,5 @@
 @using System.Text.Json
+@using System.Globalization
 @using Microsoft.AspNetCore.Antiforgery
 @inject IAntiforgery Antiforgery
 @{ Layout = null; var checkout = (JsonElement)ViewData["Checkout"]!; }
@@ -14,7 +15,7 @@
 <body>
 <main>
     <a class="brand" href="/">Campus Mate</a>
-    @if (checkout.GetProperty("testMode").GetBoolean()) { <p class="checkout-test-badge">Stripe Sandbox · test payment</p> }
+    <p class="checkout-test-badge">Sandbox · test payments only</p>
     <h1>Pay your posting fee</h1>
     <p>@checkout.GetProperty("feeLabel").GetString()</p>
     <dl class="checkout-breakdown">
@@ -22,16 +23,27 @@
         @if (checkout.GetProperty("discount").ValueKind != JsonValueKind.Null)
         { <div><dt>Campaign discount</dt><dd>@checkout.GetProperty("discount")%</dd></div> }
         <div class="checkout-total"><dt>Posting fee after discount</dt><dd>JOD @checkout.GetProperty("jodAmount")</dd></div>
-        <div><dt>Amount charged by Stripe</dt><dd>@checkout.GetProperty("chargeAmount") @checkout.GetProperty("chargeCurrency").GetString()</dd></div>
     </dl>
-    <p id="payment-mode">Your posting fee is priced in Jordanian dinars. Stripe will charge the equivalent shown above in @checkout.GetProperty("chargeCurrency").GetString(). Paid posting fees are non-refundable when you delete an advertisement.</p>
+    <p id="payment-mode">Choose a test payment method. Paid posting fees are non-refundable when you delete an advertisement.</p>
     <div class="actions">
         @if (checkout.GetProperty("canPay").GetBoolean())
         {
             <section id="embedded-payment" data-attempt="@checkout.GetProperty("attemptId").GetString()" data-csrf="@Antiforgery.GetAndStoreTokens(Context).RequestToken">
-                <h2>Payment details</h2>
-                <p id="checkout-status" role="status" aria-live="polite">Loading secure payment form…</p>
-                <div id="stripe-checkout"></div>
+                <fieldset id="payment-methods" class="payment-methods" disabled>
+                    <legend>Payment method</legend>
+                    <label><input type="radio" name="method" value="stripe"><span><strong>Stripe</strong><small>Test card · USD @checkout.GetProperty("chargeAmount").GetDecimal().ToString("0.00", CultureInfo.InvariantCulture)</small></span></label>
+                    <label><input type="radio" name="method" value="cliq"><span><strong>CliQ</strong><small>JoPACC Sandbox · JOD @checkout.GetProperty("jodAmount").GetDecimal().ToString("0.###", CultureInfo.InvariantCulture)</small></span></label>
+                </fieldset>
+                <p id="checkout-status" role="status" aria-live="polite">Loading payment methods…</p>
+                <div id="stripe-checkout" hidden></div>
+                <section id="cliq-panel" hidden>
+                    <h2>CliQ Sandbox</h2>
+                    <p>Your discounted fee is recorded after Sandbox test confirmation. No real money is transferred.</p>
+                    <dl id="cliq-details" class="checkout-breakdown" hidden></dl>
+                    <button type="button" id="cliq-start">Pay test fee with CliQ</button>
+                    <button type="button" id="cliq-complete" hidden>Complete test payment</button>
+                    <button type="button" id="cliq-check" hidden>Check status</button>
+                </section>
                 <button type="button" id="checkout-retry" hidden>Try again</button>
             </section>
         }
