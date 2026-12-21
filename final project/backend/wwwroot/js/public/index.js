@@ -535,4 +535,43 @@
             }
         });
     }
+
+    // =========================
+    // HERO WORD ROTATOR
+    // =========================
+
+    const rotator = $('.word-rotator');
+
+    if (rotator) {
+        const words = (rotator.dataset.words || '').split('|').filter(Boolean);
+        let index = 0;
+        let timer = 0;
+
+        const heroVisible = () => {
+            const chapter = rotator.closest('[data-key-chapter]');
+            const rect = rotator.getBoundingClientRect();
+            return !chapter?.hasAttribute('inert') && rect.bottom > 0 && rect.top < window.innerHeight;
+        };
+
+        const step = () => {
+            if (document.hidden || reducedMotion.matches || !heroVisible()) return;
+            index = (index + 1) % words.length;
+            rotator.classList.add('is-out');
+            window.setTimeout(() => {
+                rotator.textContent = words[index];
+                rotator.classList.remove('is-out');
+                rotator.classList.add('is-pre');
+                void rotator.offsetWidth;
+                rotator.classList.remove('is-pre');
+            }, 450);
+        };
+
+        const sync = () => {
+            window.clearInterval(timer);
+            if (words.length > 1 && !reducedMotion.matches) timer = window.setInterval(step, 2800);
+        };
+
+        reducedMotion.addEventListener?.('change', sync);
+        sync();
+    }
 })();

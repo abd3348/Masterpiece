@@ -21,6 +21,7 @@
     window.CampusToday = window.parent.CampusToday;
     window.CampusMedia = window.parent.CampusMedia;
     window.parent.CampusTheme?.attach(document);
+    window.parent.CampusLang?.attach(document);
     window.CampusRoute = window.parent.CampusRoute;
     function synchronizeRoute() {
         if (window.CampusConfig.renderMode !== 'mvc') return;
@@ -354,6 +355,7 @@
         }
         if (section === 'auth' && !me) bar.hidden = true;
         window.parent.CampusTheme?.mount(document);
+        window.parent.CampusLang?.mount(document);
         new ResizeObserver(() =>
             document.documentElement.style.setProperty(
                 '--account-bar-height',

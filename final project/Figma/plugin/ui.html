@@ -1,0 +1,49 @@
+<style>
+  body { font: 13px/1.5 Inter, system-ui, sans-serif; margin: 0; padding: 18px; color: var(--figma-color-text, #1d302b); background: var(--figma-color-bg, #fff); }
+  h1 { font-size: 15px; margin: 0 0 4px; }
+  p { margin: 0 0 14px; color: var(--figma-color-text-secondary, #5f6c65); }
+  .drop { border: 1.5px dashed var(--figma-color-border, #c9c4b8); border-radius: 12px; padding: 20px; text-align: center; cursor: pointer; }
+  .drop.over { border-color: #173d36; background: rgba(23, 61, 54, 0.06); }
+  .file { margin-top: 10px; font-weight: 600; }
+  label.opt { display: flex; gap: 8px; align-items: center; margin: 14px 0; }
+  button { width: 100%; border: 0; border-radius: 10px; padding: 11px; font: 600 13px Inter, sans-serif; background: #173d36; color: #fff; cursor: pointer; }
+  button:disabled { opacity: 0.45; cursor: default; }
+  #log { margin-top: 14px; height: 230px; overflow: auto; border-radius: 10px; padding: 10px; background: var(--figma-color-bg-secondary, #f5f3ee); font: 12px/1.5 ui-monospace, Menlo, monospace; white-space: pre-wrap; }
+  .warn { color: #a15c00; } .error { color: #b3261e; } .ok { color: #1f6b45; font-weight: 600; }
+</style>
+<h1>Campus Mate → Figma</h1>
+<p>Choose a capture file from <b>Figma/imports</b> (for example <i>individual-cycle.json</i>). Screens, components and prototype links are built as editable layers.</p>
+<div class="drop" id="drop">Drop the .json file here or click to choose<div class="file" id="name"></div></div>
+<input type="file" id="file" accept=".json,application/json" hidden />
+<label class="opt"><input type="checkbox" id="replace" checked /> Replace pages from an earlier import of the same flow</label>
+<button id="go" disabled>Import into this file</button>
+<div id="log"></div>
+<script>
+  let data = null;
+  const $ = (id) => document.getElementById(id);
+  const write = (text, kind) => { const d = document.createElement('div'); d.textContent = text; if (kind) d.className = kind; $('log').appendChild(d); $('log').scrollTop = 1e9; };
+  function read(file) {
+    $('name').textContent = file.name;
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        data = JSON.parse(r.result);
+        if (data.format !== 'campus-mate-figma/1') throw new Error('Not a Campus Mate capture file.');
+        write('Loaded "' + data.name + '": ' + data.screens.length + ' screens, ' + data.atoms.length + ' components.');
+        $('go').disabled = false;
+      } catch (e) { data = null; $('go').disabled = true; write(String(e.message || e), 'error'); }
+    };
+    r.readAsText(file);
+  }
+  $('drop').onclick = () => $('file').click();
+  $('file').onchange = (e) => e.target.files[0] && read(e.target.files[0]);
+  $('drop').ondragover = (e) => { e.preventDefault(); $('drop').classList.add('over'); };
+  $('drop').ondragleave = () => $('drop').classList.remove('over');
+  $('drop').ondrop = (e) => { e.preventDefault(); $('drop').classList.remove('over'); e.dataTransfer.files[0] && read(e.dataTransfer.files[0]); };
+  $('go').onclick = () => {
+    $('go').disabled = true;
+    write('Building… keep Figma open until "Done" appears.');
+    parent.postMessage({ pluginMessage: { type: 'import', data, options: { replace: $('replace').checked } } }, '*');
+  };
+  onmessage = (e) => { const m = e.data.pluginMessage; if (m && m.type === 'log') write(m.text, m.kind); };
+</script>

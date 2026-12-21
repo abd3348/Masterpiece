@@ -1,0 +1,297 @@
+{
+ "name": "Individual rental cycle",
+ "startRoute": "public/index.html",
+ "screens": [
+  {
+   "id": "guest-home",
+   "name": "01 Home (guest)",
+   "group": "Guest",
+   "before": [
+    {
+     "do": "goto",
+     "route": "public/index.html",
+     "ms": 1500
+    }
+   ],
+   "next": {
+    "sel": "a[href$='auth/login.html']",
+    "to": "login"
+   }
+  },
+  {
+   "id": "login",
+   "name": "02 Log in",
+   "group": "Auth",
+   "before": [
+    {
+     "do": "fill",
+     "sel": "#email",
+     "value": "tenant@campus.test",
+     "ms": 150
+    },
+    {
+     "do": "fill",
+     "sel": "#password",
+     "value": "Campus123",
+     "ms": 150
+    }
+   ],
+   "next": {
+    "sel": "button.submit",
+    "to": "tenant-home",
+    "ms": 1800
+   }
+  },
+  {
+   "id": "tenant-home",
+   "name": "03 Tenant home",
+   "group": "Tenant",
+   "next": {
+    "sel": "a:has-text('Apartment #124')",
+    "to": "property",
+    "ms": 1800
+   }
+  },
+  {
+   "id": "property",
+   "name": "04 Apartment #124",
+   "group": "Tenant",
+   "next": {
+    "sel": "a.primary.full:has-text('Request to rent')",
+    "to": "request",
+    "ms": 1500
+   }
+  },
+  {
+   "id": "request",
+   "name": "05 Request to rent (alone)",
+   "group": "Tenant",
+   "before": [
+    {
+     "do": "select",
+     "sel": "#roommate-choice",
+     "value": "alone",
+     "ms": 300
+    },
+    {
+     "do": "fill",
+     "sel": "textarea[name=message]",
+     "value": "Hi, I am a third-year engineering student at the University of Jordan. I study quietly and would like to rent the apartment alone.",
+     "ms": 300
+    }
+   ],
+   "next": {
+    "sel": "button.primary.full:has-text('Send rental request')",
+    "to": "requests-pending",
+    "ms": 1800
+   }
+  },
+  {
+   "id": "requests-pending",
+   "name": "06 Request sent \u00b7 waiting for landlord",
+   "group": "Tenant"
+  },
+  {
+   "id": "landlord-requests",
+   "name": "07 Landlord \u00b7 rental requests",
+   "group": "Landlord",
+   "before": [
+    {
+     "do": "click",
+     "sel": "#preview-signout",
+     "ms": 1200
+    },
+    {
+     "do": "goto",
+     "route": "auth/login.html",
+     "ms": 1000
+    },
+    {
+     "do": "fill",
+     "sel": "#email",
+     "value": "owner@campus.test",
+     "ms": 150
+    },
+    {
+     "do": "fill",
+     "sel": "#password",
+     "value": "Campus123",
+     "ms": 150
+    },
+    {
+     "do": "click",
+     "sel": "button.submit",
+     "ms": 1500
+    },
+    {
+     "do": "goto",
+     "route": "landlord/requests.html",
+     "ms": 1500
+    }
+   ],
+   "next": {
+    "sel": "button.secondary:has-text('View details')",
+    "to": "landlord-request-review",
+    "ms": 1200
+   }
+  },
+  {
+   "id": "landlord-request-review",
+   "name": "08 Landlord \u00b7 review request",
+   "group": "Landlord",
+   "next": {
+    "sel": "button.primary:has-text('Approve application')",
+    "to": "requests-accepted",
+    "ms": 1500
+   }
+  },
+  {
+   "id": "requests-accepted",
+   "name": "09 Request accepted",
+   "group": "Tenant",
+   "before": [
+    {
+     "do": "click",
+     "sel": "#preview-signout",
+     "ms": 1200
+    },
+    {
+     "do": "goto",
+     "route": "auth/login.html",
+     "ms": 1000
+    },
+    {
+     "do": "fill",
+     "sel": "#email",
+     "value": "tenant@campus.test",
+     "ms": 150
+    },
+    {
+     "do": "fill",
+     "sel": "#password",
+     "value": "Campus123",
+     "ms": 150
+    },
+    {
+     "do": "click",
+     "sel": "button.submit",
+     "ms": 1500
+    },
+    {
+     "do": "goto",
+     "route": "tenant/requests.html",
+     "ms": 1500
+    }
+   ],
+   "next": {
+    "sel": "a.primary:has-text('Continue')",
+    "to": "agreement",
+    "ms": 1500
+   }
+  },
+  {
+   "id": "agreement",
+   "name": "10 Agreement",
+   "group": "Tenant",
+   "before": [
+    {
+     "do": "check",
+     "sel": "form input[type=checkbox]",
+     "ms": 300
+    }
+   ],
+   "next": {
+    "sel": "button.primary.full",
+    "to": "inspection",
+    "ms": 1800
+   }
+  },
+  {
+   "id": "inspection",
+   "name": "11 First-look inspection",
+   "group": "Tenant",
+   "before": [
+    {
+     "do": "check",
+     "sel": "form input[type=checkbox]",
+     "ms": 300
+    }
+   ],
+   "next": {
+    "sel": "button.primary.full",
+    "to": "arrangement",
+    "ms": 1800
+   }
+  },
+  {
+   "id": "arrangement",
+   "name": "12 Confirm arrangement",
+   "group": "Tenant",
+   "before": [
+    {
+     "do": "check",
+     "sel": "#payment-consent",
+     "ms": 300
+    }
+   ],
+   "next": {
+    "sel": "#checkout",
+    "to": "awaiting-keys",
+    "ms": 2000
+   }
+  },
+  {
+   "id": "awaiting-keys",
+   "name": "13 Confirmed \u00b7 waiting for keys",
+   "group": "Tenant",
+   "before": [
+    {
+     "do": "check",
+     "sel": "input[id^=keys-]",
+     "ms": 300
+    }
+   ],
+   "next": {
+    "sel": "button.primary.full:has-text('Confirm move-in')",
+    "to": "active-rental",
+    "ms": 1800
+   }
+  },
+  {
+   "id": "active-rental",
+   "name": "14 Active rental",
+   "group": "Tenant",
+   "next": {
+    "sel": "a.primary:has-text('Condition reports')",
+    "to": "condition",
+    "ms": 1500
+   }
+  },
+  {
+   "id": "condition",
+   "name": "15 Condition reports",
+   "group": "Tenant"
+  }
+ ],
+ "flows": [
+  {
+   "name": "Individual cycle \u00b7 full journey",
+   "start": "guest-home"
+  },
+  {
+   "name": "Landlord review",
+   "start": "landlord-requests"
+  },
+  {
+   "name": "After approval \u00b7 move-in",
+   "start": "requests-accepted"
+  }
+ ],
+ "helpers": [
+  {
+   "screen": "requests-pending",
+   "label": "Prototype \u00b7 continue as landlord \u2192",
+   "to": "landlord-requests"
+  }
+ ]
+}

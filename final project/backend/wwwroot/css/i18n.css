@@ -1,0 +1,46 @@
+/* Arabic/English toggle and right-to-left adjustments. English layout is untouched. */
+.lang-toggle { display:inline-flex; flex:0 0 auto; align-items:center; justify-content:center; gap:6px; min-width:38px; height:38px; padding:6px 9px; border:1px solid #bac7b7; border-radius:12px; color:#173d36; background:#e8eee3; cursor:pointer; font:600 13px/1 'DM Sans', Tahoma, Arial, sans-serif; }
+.lang-toggle svg { display:block; width:18px; height:18px; flex:0 0 18px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.lang-toggle-label { display:none; }
+.lang-toggle:hover { background:#dce7d5; }
+.lang-toggle:focus-visible { outline:3px solid #e5a574; outline-offset:4px; }
+.preview-toolbar .lang-toggle { height:34px; min-height:34px; color:#f5f0e6; background:#ffffff12; border-color:#ffffff45; }
+body.dashboard-layout .preview-toolbar .lang-toggle { justify-content:flex-start; width:100%; min-height:42px; height:auto; padding:10px 14px; color:#173d36; background:transparent; }
+body.dashboard-layout .preview-toolbar .lang-toggle .lang-toggle-code { display:none; }
+.dashboard-sidebar .lang-toggle-label { display:inline; font-size:12px; font-weight:500; }
+.premium-nav .nav-auth .lang-toggle { min-width:38px; }
+.lang-toggle-floating { position:fixed; bottom:24px; left:72px; z-index:90; }
+.auth-theme-row .lang-toggle { margin-left:8px; }
+.auth-theme-row .theme-toggle + .lang-toggle { margin-left:0; }
+html[data-theme='dark'] .lang-toggle,
+html[data-theme='dark'] .preview-toolbar .lang-toggle { background:#333e50; border-color:#5b6a82; color:#e5a574; }
+html[data-theme='dark'] .lang-toggle:hover { background:#3d495c; }
+html[data-theme='dark'] body.dashboard-layout .preview-toolbar .lang-toggle { background:transparent; color:#f5f0e6; border-color:#475468; }
+
+/* Arabic text: a font with Arabic glyphs, no letter spacing (it breaks joined letters), no forced capitals. */
+html[lang='ar'] body,
+html[lang='ar'] :is(button,input,select,textarea) { font-family:'DM Sans', 'Segoe UI', Tahoma, 'Noto Sans Arabic', Arial, sans-serif; }
+html[lang='ar'] body *:not(svg):not(svg *) { letter-spacing:0 !important; text-transform:none !important; }
+html[lang='ar'] :is(h1,h2,h3,h4,em,.serif) { font-family:'Segoe UI', Tahoma, 'Noto Naskh Arabic', serif; }
+html[lang='ar'] :is(input[type='email'],input[type='tel'],input[type='url'],input[type='password'],input[type='number']) { direction:ltr; text-align:right; }
+
+/* Mirror the few side-specific pieces of the shared layout. */
+html[dir='rtl'] .auth-theme-row .theme-toggle,
+html[dir='rtl'] .auth-header-actions { margin-left:0; margin-right:auto; }
+html[dir='rtl'] .auth-theme-row .lang-toggle { margin-left:0; margin-right:8px; }
+html[dir='rtl'] .auth-theme-row .theme-toggle + .lang-toggle { margin-right:0; }
+
+/* SVG text anchors flip in RTL documents; keep the original anchoring (Arabic still shapes right-to-left). */
+html[dir='rtl'] svg text,
+html[dir='rtl'] svg tspan { direction:ltr; unicode-bidi:plaintext; }
+
+/* Arabic hero: the copy sits on the right, so the building and its dark gradient are mirrored. */
+html[dir='rtl'] .key-hero .key-stage { background:none; }
+html[dir='rtl'] .key-hero .key-stage::before { content:''; position:absolute; inset:0; z-index:-1; transform:scaleX(-1); pointer-events:none; background:linear-gradient(90deg, rgb(23 61 54 / 97%) 0%, rgb(23 61 54 / 91%) 30%, rgb(23 61 54 / 58%) 49%, rgb(23 61 54 / 10%) 72%), url('../assets/images/hero-building-v3.png') center right / cover no-repeat; }
+html[dir='rtl'][data-theme='dark'] .key-hero .key-stage::before { background:linear-gradient(90deg,#1e2530f5 0%,#1e2530dc 34%,#1e253070 58%,#1e25301f 78%), url('../assets/images/hero-building-v3.png') center right / cover no-repeat; }
+@media (max-width:640px) {
+    html[dir='rtl'] .key-hero .key-stage::before { background:linear-gradient(90deg, rgb(23 61 54 / 96%) 0%, rgb(23 61 54 / 82%) 52%, rgb(23 61 54 / 28%) 100%), url('../assets/images/hero-building-v3.png') 64% center / cover no-repeat; }
+}
+
+/* Arabic script has no italic; browsers fake it by slanting the letters, which breaks the joins. */
+html[lang='ar'] :is(em,i,cite,address,dfn) { font-style:normal; }

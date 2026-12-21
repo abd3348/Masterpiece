@@ -46,10 +46,11 @@
               "RelativeDocumentMoniker": "backend\\Program.cs",
               "ToolTip": "C:\\Users\\user\\Desktop\\Masterpiece\\Masterpiece\\final project\\backend\\Program.cs",
               "RelativeToolTip": "backend\\Program.cs",
-              "ViewState": "AgIAAGUAAAAAAAAAAAAowHMAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAGUAAAAAAAAAAAAowG0AAAAuAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-07T17:24:57.808Z",
-              "EditorCaption": ""
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
@@ -61,7 +62,8 @@
               "RelativeToolTip": "backend\\appsettings.json",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAArAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-11-03T09:40:57.222Z"
+              "WhenOpened": "2026-11-03T09:40:57.222Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
@@ -73,7 +75,8 @@
               "RelativeToolTip": "backend\\Controllers\\BillingController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-03T09:37:55.994Z"
+              "WhenOpened": "2026-11-03T09:37:55.994Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
@@ -85,7 +88,8 @@
               "RelativeToolTip": "backend\\Controllers\\AccountController.cs",
               "ViewState": "AgIAABAAAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-03T09:37:51.899Z"
+              "WhenOpened": "2026-11-03T09:37:51.899Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
@@ -97,7 +101,8 @@
               "RelativeToolTip": "..\\..\\..\\..\\..\\..\\Program Files\\Microsoft Visual Studio\\18\\Community\\MSBuild\\Current\\Bin\\amd64\\Microsoft.Common.CurrentVersion.targets",
               "ViewState": "AgIAADsTAAAAAAAAAAAqwE0TAABSAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003801|",
-              "WhenOpened": "2026-11-03T08:27:51.264Z"
+              "WhenOpened": "2026-11-03T08:27:51.264Z",
+              "OwnerCaption": "%3"
             },
             {
               "$type": "Document",
@@ -109,7 +114,8 @@
               "RelativeToolTip": "..\\..\\..\\..\\AppData\\Local\\Temp\\.vsdbgsrc\\04a22ff52154f1d9dbdab8feb72f692c20a2c681e33a2424715b186fda7f4fdb\\AddressBinder.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAnAAAAAQAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-02T18:15:08.805Z"
+              "WhenOpened": "2026-11-02T18:15:08.805Z",
+              "OwnerCaption": "%3"
             }
           ]
         }

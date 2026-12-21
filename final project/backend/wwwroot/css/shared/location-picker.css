@@ -27,5 +27,5 @@
 .location-picker-dialog__confirm { min-height: 44px; }
 .location-picker-dialog__confirm:disabled { opacity: .45; cursor: not-allowed; }
 .location-picker-dialog__status { min-height: 18px; padding: 0 22px 10px; color: #9a5f39; font-size: 11px; }
-html[data-theme='dark'] :is(.location-picker__trigger,.location-picker-dialog,.location-picker-dialog__search input,.location-picker-dialog__result) { background: #243a31; color: #f5f0e6; border-color: #526b5b; }
+html[data-theme='dark'] :is(.location-picker__trigger,.location-picker-dialog,.location-picker-dialog__search input,.location-picker-dialog__result) { background: #333e50; color: #f5f0e6; border-color: #5b6a82; }
 @media (max-width: 600px) { .location-picker-dialog { width: 100%; max-height: 100dvh; height: 100dvh; border-radius: 0; } .location-picker-dialog__map { height: 52vh; } .location-picker-dialog__foot { grid-template-columns: 1fr; } .location-picker-dialog__confirm { min-height: 48px; } }

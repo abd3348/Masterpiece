@@ -1,0 +1,13 @@
+{
+  "name": "Campus Mate Importer",
+  "id": "campus-mate-importer-local",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": ["https://images.unsplash.com"],
+    "reasoning": "The Campus Mate listing photos are loaded from Unsplash, the same as on the website."
+  }
+}
