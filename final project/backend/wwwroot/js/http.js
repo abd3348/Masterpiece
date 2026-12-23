@@ -14,6 +14,7 @@
         const body = options.body;
         const multipart = typeof FormData !== 'undefined' && body instanceof FormData;
         if (body !== undefined && !multipart) headers['Content-Type'] = 'application/json';
+        try { headers['X-Campus-Lang'] = localStorage.getItem('campus-lang') === 'ar' ? 'ar' : 'en'; } catch { /* storage unavailable */ }
         if (csrfToken && !['GET', 'HEAD', 'OPTIONS'].includes(method))
             headers[config.csrfHeader || 'X-CSRF-TOKEN'] = csrfToken;
         const controller = new AbortController();

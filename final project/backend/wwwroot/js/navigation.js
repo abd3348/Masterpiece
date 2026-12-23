@@ -1,6 +1,8 @@
 (() => {
     'use strict';
-    if (window.parent === window || !window.parent.CampusState) {
+    // MVC pages run as normal documents (host.js); legacy frames use the parent shell.
+    const host = window.CampusHost ? window : window.parent;
+    if (!window.CampusHost && (window.parent === window || !window.parent.CampusState)) {
         const route = location.pathname.split('/html/').pop() + location.search + location.hash;
         const standalone = document.currentScript.src.includes('/backend/wwwroot/');
         const entry = new URL(standalone ? '../../../index.html' : '../index.html', document.currentScript.src);
@@ -8,23 +10,23 @@
         location.replace(entry.href);
         return;
     }
-    window.CampusState = window.parent.CampusState;
-    window.CampusAccess = window.parent.CampusAccess;
-    window.CampusRoutes = window.parent.CampusRoutes;
-    window.CampusConfig = window.parent.CampusConfig;
+    window.CampusState = host.CampusState;
+    window.CampusAccess = host.CampusAccess;
+    window.CampusRoutes = host.CampusRoutes;
+    window.CampusConfig = host.CampusConfig;
     window.CampusAsset = (name) => new URL(
         (window.CampusConfig.renderMode === 'mvc' ? '../../assets/' : '../../backend/wwwroot/assets/') + name,
         document.baseURI
     ).href;
-    window.CampusTransport = window.parent.CampusTransport;
-    window.CampusValidation = window.parent.CampusValidation;
-    window.CampusToday = window.parent.CampusToday;
-    window.CampusMedia = window.parent.CampusMedia;
-    window.parent.CampusTheme?.attach(document);
-    window.parent.CampusLang?.attach(document);
-    window.CampusRoute = window.parent.CampusRoute;
+    window.CampusTransport = host.CampusTransport;
+    window.CampusValidation = host.CampusValidation;
+    window.CampusToday = host.CampusToday;
+    window.CampusMedia = host.CampusMedia;
+    host.CampusTheme?.attach(document);
+    host.CampusLang?.attach(document);
+    window.CampusRoute = host.CampusRoute;
     function synchronizeRoute() {
-        if (window.CampusConfig.renderMode !== 'mvc') return;
+        if (window.CampusHost || window.CampusConfig.renderMode !== 'mvc') return;
         const route = window.CampusRoutes.resolve(
             location.pathname + location.search + location.hash,
             window.CampusState.currentUser?.role
@@ -40,7 +42,7 @@
     synchronizeRoute();
     window.addEventListener('pageshow', synchronizeRoute);
     window.addEventListener('hashchange', synchronizeRoute);
-    window.CampusNavigate = (route) => window.parent.CampusNavigate(route);
+    if (!window.CampusHost) window.CampusNavigate = (route) => window.parent.CampusNavigate(route);
     document.addEventListener(
         'error',
         (event) => {
@@ -79,14 +81,17 @@
             const section = id ? document.getElementById(id) : document.documentElement;
             if (!section) return;
             event.preventDefault();
-            const route = window.CampusRoute.split('#')[0] + (id ? href : '');
-            window.CampusRoute = window.parent.CampusRoute = route;
-            const entry = new URL(window.parent.location.href);
-            entry.hash = encodeURIComponent(route);
-            if (entry.href !== window.parent.location.href)
-                window.parent.history.pushState(null, '', entry.href);
-            if (window.CampusConfig.renderMode === 'mvc')
-                history.replaceState(null, '', location.pathname + location.search + (id ? href : ''));
+            // On MVC pages the address bar keeps the clean /Controller/Action URL.
+            if (!window.CampusHost) {
+                const route = window.CampusRoute.split('#')[0] + (id ? href : '');
+                window.CampusRoute = window.parent.CampusRoute = route;
+                const entry = new URL(window.parent.location.href);
+                entry.hash = encodeURIComponent(route);
+                if (entry.href !== window.parent.location.href)
+                    window.parent.history.pushState(null, '', entry.href);
+                if (window.CampusConfig.renderMode === 'mvc')
+                    history.replaceState(null, '', location.pathname + location.search + (id ? href : ''));
+            }
             section.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
             if (link.classList.contains('skip')) {
                 section.setAttribute('tabindex', '-1');
@@ -103,7 +108,7 @@
             target.origin === new URL(document.baseURI).origin &&
             route &&
             (window.CampusConfig.renderMode === 'mvc' ||
-                Object.hasOwn(window.parent.CampusPages || {}, route.split(/[?#]/)[0]))
+                Object.hasOwn(host.CampusPages || {}, route.split(/[?#]/)[0]))
         ) {
             event.preventDefault();
             window.CampusNavigate(route);
@@ -131,7 +136,7 @@
             .replace('.html', '');
         const api = window.CampusAPI;
         if (!api) return;
-        window.parent.CampusMountShowcase?.(document, api);
+        host.CampusMountShowcase?.(document, api);
         const mainNav = document.querySelector('.nav nav');
         function addSidebarIcon(control, name) {
             const paths = {
@@ -241,7 +246,7 @@
                     me?.role
                 );
                 if (!route) continue;
-                const href = '../' + route;
+                const href = window.CampusHost ? window.CampusUrl(route) : '../' + route;
                 if (original !== href) a.setAttribute('href', href);
             }
         }
@@ -354,8 +359,8 @@
             document.body.prepend(bar);
         }
         if (section === 'auth' && !me) bar.hidden = true;
-        window.parent.CampusTheme?.mount(document);
-        window.parent.CampusLang?.mount(document);
+        host.CampusTheme?.mount(document);
+        host.CampusLang?.mount(document);
         new ResizeObserver(() =>
             document.documentElement.style.setProperty(
                 '--account-bar-height',
@@ -413,7 +418,7 @@
         );
         const widget = document.createElement('div');
         widget.className = 'assistant-widget';
-        widget.innerHTML = window.parent.document.getElementById(
+        widget.innerHTML = host.document.getElementById(
             'housing-assistant-template'
         ).innerHTML;
         // Keep the launcher outside headers and menus so it stays visible while scrolling.

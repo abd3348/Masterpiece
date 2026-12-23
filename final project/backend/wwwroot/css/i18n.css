@@ -44,3 +44,18 @@ html[dir='rtl'][data-theme='dark'] .key-hero .key-stage::before { background:lin
 
 /* Arabic script has no italic; browsers fake it by slanting the letters, which breaks the joins. */
 html[lang='ar'] :is(em,i,cite,address,dfn) { font-style:normal; }
+
+/* Arabic: dashboard sidebar sits on the right */
+html[dir='rtl'] body.dashboard-layout { padding-left:0; padding-right:var(--sidebar-width); }
+html[dir='rtl'] body.dashboard-layout .nav.dashboard-sidebar { inset:0 0 0 auto; border-right:0; border-left:1px solid #e4e5db; box-shadow:-4px 0 24px #173d3605; }
+html[data-theme='dark'][dir='rtl'] body.dashboard-layout .nav.dashboard-sidebar { border-left-color:#475468; }
+@media (max-width:800px) {
+    html[dir='rtl'] body.dashboard-layout { padding-right:0; }
+    html[dir='rtl'] body.dashboard-layout .nav.dashboard-sidebar { transform:translateX(100%); box-shadow:-10px 0 32px #173d3620; }
+    html[dir='rtl'] body.dashboard-layout .nav.dashboard-sidebar.is-menu-open { transform:translateX(0); }
+}
+
+/* Arabic: floating assistant button moves to the left so it does not cover the right-hand sidebar */
+html[dir='rtl'] body > .assistant-widget { inset:auto auto max(22px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left)); }
+@media (max-width:800px) { html[dir='rtl'] body > .assistant-widget { inset:auto auto max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); } }
+html[dir='rtl'] body > .assistant-widget .assistant-panel { right:auto; left:0; }

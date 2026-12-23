@@ -106,7 +106,7 @@
                 if (!target) return;
                 try {
                     const match = await api.getAiPropertyMatch(p.id);
-                    target.innerHTML = `<span class="score-pill">${esc(match.score)}% AI preference match</span><div class="score-reasons">${(match.reasons || []).map(reason => `<span class="matched">✓ ${esc(reason)}</span>`).join('')}</div>`;
+                    target.innerHTML = `<span class="score-pill">${esc(match.score)}% AI preference match</span><div class="score-reasons">${(match.reasons || []).map(reason => `<span class="matched" dir="auto">✓ ${esc(reason)}</span>`).join('')}</div>`;
                 } catch {
                     target.innerHTML = '<p class="sample-note">AI preference match is currently unavailable. The rest of the property page remains available.</p>';
                 } finally { target.setAttribute('aria-busy', 'false'); }
@@ -125,8 +125,8 @@
             try {
                 await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
                 const report = await api.analyzePropertyVideo(p.id);
-                result.innerHTML = '<p class="sample-note">' + esc(report.demo ? 'Demo report · No video content was analyzed.' : 'AI generated observations · Review against the video and an in-person inspection.') + '</p><p>' + esc(report.summary) + '</p>' +
-                    [['Visible condition', report.condition], ['Furniture', report.furniture], ['Maintenance', report.maintenance], ['Limitations', report.limitations]].map(([label, value]) => '<div class="report-row"><span>' + label + '</span><span>' + esc(value || 'Not assessed') + '</span></div>').join('');
+                result.innerHTML = '<p class="sample-note">' + esc(report.demo ? 'Demo report · No video content was analyzed.' : 'AI generated observations · Review against the video and an in-person inspection.') + '</p><p dir="auto">' + esc(report.summary) + '</p>' +
+                    [['Visible condition', report.condition], ['Furniture', report.furniture], ['Maintenance', report.maintenance], ['Limitations', report.limitations]].map(([label, value]) => '<div class="report-row"><span>' + label + '</span><span dir="auto">' + esc(value || 'Not assessed') + '</span></div>').join('');
                 const estimate = api.estimate(p);
                 result.insertAdjacentHTML('beforeend', '<div class="report-row"><span>Sample rent range (listing data)</span><strong>' + money(estimate.low) + '–' + money(estimate.high) + '</strong></div><p>Asking rent: ' + money(p.price) + '</p><p>Rule-based listing risk: ' + esc(p.risk) + '/100</p>');
                 result.hidden = false;

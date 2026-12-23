@@ -5,11 +5,16 @@ using System.Text.Json.Nodes;
 
 namespace CampusMate.Services;
 
-public sealed class OllamaAiService(HttpClient http, IConfiguration configuration, ILogger<OllamaAiService> logger)
+public sealed class OllamaAiService(HttpClient http, IConfiguration configuration, ILogger<OllamaAiService> logger, IHttpContextAccessor accessor)
 {
     readonly string textModel = configuration["Ollama:TextModel"] ?? "gemma3:4b";
     readonly string visionModel = configuration["Ollama:VisionModel"] ?? "gemma3:4b";
     readonly string? ffmpeg = configuration["Ollama:FfmpegPath"];
+
+    // The browser sends X-Campus-Lang; Arabic UI gets Arabic prose (JSON keys and numbers stay unchanged).
+    string ReplyLanguage() => accessor.HttpContext?.Request.Headers["X-Campus-Lang"].ToString() == "ar"
+        ? " Write every human-readable string value in clear Modern Standard Arabic. Keep JSON field names, fixed choice values (such as property, partial, all, new) and numbers exactly as specified, in English digits."
+        : "";
 
     public async Task<bool> Available(CancellationToken cancellationToken = default)
     {
@@ -39,7 +44,7 @@ public sealed class OllamaAiService(HttpClient http, IConfiguration configuratio
                 options = new { temperature = .1, num_ctx = 8192 },
                 messages = new object[]
                 {
-                    new { role = "system", content = system },
+                    new { role = "system", content = system + ReplyLanguage() },
                     new { role = "user", content = prompt, images = images.Count == 0 ? null : images }
                 }
             };

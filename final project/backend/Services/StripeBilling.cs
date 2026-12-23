@@ -220,7 +220,7 @@ public sealed partial class CampusService
             testMode = !attempt.LiveMode,
             canPay = fee.Status == "unpaid" && attempt.State is "selection" or "open" or "expired" or "creating",
             attemptId = attempt.Id,
-            returnUrl = "/#" + Uri.EscapeDataString(fee.PropertyId is not null ? "landlord/dashboard.html" : "tenant/sublets.html")
+            returnUrl = fee.PropertyId is not null ? "/Landlord/Dashboard" : "/Tenant/Sublets"
         };
     }
     public async Task<object> StripeEmbeddedSession(string id)

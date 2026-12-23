@@ -39,6 +39,15 @@
         });
         if (!located.length) { container.innerHTML = '<p class="owner-map-empty">Add a map location to a property to see it here.</p>'; return; }
         try {
+            if (!window.CampusLocationPicker) {
+                await new Promise((resolve, reject) => {
+                    const script = document.createElement('script');
+                    script.src = '../../js/shared/location-picker.js';
+                    script.onload = resolve;
+                    script.onerror = () => reject(new Error('Map library could not be loaded'));
+                    document.head.appendChild(script);
+                });
+            }
             const maplibre = await window.CampusLocationPicker.loadLibrary();
             if (!container.isConnected) return;
             ownerMap?.remove();
@@ -152,7 +161,7 @@
             : '';
         const propertyCallout = tab === 'overview' ? propertyFeeQuote?.discount
             ? `<section class="owner-property-callout owner-property-callout--offer"><div class="owner-property-callout__badge"><strong>${propertyFeeQuote.discount}%</strong><span>OFF</span></div><div><span class="eyebrow">LIMITED-TIME POSTING OFFER</span><h2>List your next property for less</h2><p>Your property posting fee is now <s>${money(propertyFeeQuote.originalAmount)}</s> <strong>${money(propertyFeeQuote.amount)}</strong>. </p></div><div class="owner-property-callout__actions"><button type="button" class="owner-property-callout__ai" data-portfolio-advice>✳ AI portfolio advice</button><a class="owner-property-callout__action" href="../landlord/add-property.html">+ Add property <span aria-hidden="true">↗</span></a></div></section>`
-            : `<section class="owner-property-callout"><div class="owner-property-callout__icon" aria-hidden="true">⌂</div><div><span class="eyebrow">YOUR NEXT SPACE</span><h2>Ready to share another home?</h2><p>Create a clear property listing, reach housing seekers and manage every request from one place.</p></div><div class="owner-property-callout__actions"><button type="button" class="owner-property-callout__ai" data-portfolio-advice>✳ AI portfolio advice</button><a class="owner-property-callout__action" href="../landlord/add-property.html">+ Add property <span aria-hidden="true">↗</span></a></div></section>`
+            : `<section class="owner-property-callout"><div class="owner-property-callout__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8M5 9v11h14V9M10 20v-7h4v7"/></svg></div><div><span class="eyebrow">YOUR NEXT SPACE</span><h2>Ready to share another home?</h2><p>Create a clear property listing, reach housing seekers and manage every request from one place.</p></div><div class="owner-property-callout__actions"><button type="button" class="owner-property-callout__ai" data-portfolio-advice>✳ AI portfolio advice</button><a class="owner-property-callout__action" href="../landlord/add-property.html">+ Add property <span aria-hidden="true">↗</span></a></div></section>`
             : '';
         app.innerHTML =
             notificationSummary +

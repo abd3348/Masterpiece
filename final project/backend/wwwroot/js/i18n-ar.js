@@ -474,6 +474,34 @@
         'No real payment is collected. Confirming records a simulated publishing fee and its applied campaign in your local development database.': 'لا تُحصَّل أي دفعة حقيقية. التأكيد يسجّل رسوم نشر محاكاة وحملتها المطبّقة في قاعدة بيانات التطوير المحلية.',
         'Publishing fee': 'رسوم النشر', 'Payment status — Campus Mate': 'حالة الدفع — كامبس ميت', 'Test card': 'بطاقة تجريبية', 'CliQ Sandbox': 'CliQ Sandbox'
     };
+    // Property page, landlord banner, tenant home and partial offers (found by an Arabic-mode crawl).
+    Object.assign(phrases, {
+        'Available listing': 'عقار متاح', Size: 'المساحة', 'About this place': 'عن هذا المكان',
+        'A bright, comfortable home with space to study, work and relax. Close to shops and public transport.': 'منزل مشرق ومريح فيه مساحة للدراسة والعمل والاسترخاء، قريب من المحلات والمواصلات العامة.',
+        'AI compares this listing with your saved housing preferences. The score describes preference compatibility only—not listing safety or quality.': 'يقارن الذكاء الاصطناعي هذا العقار بتفضيلات السكن المحفوظة لديك. تصف النتيجة توافق التفضيلات فقط، وليس أمان العقار أو جودته.',
+        "What's included": 'ما الذي يشمله', 'Property walkthrough': 'جولة في العقار',
+        'No walkthrough uploaded for this sample home. Landlords can add a video with a new listing.': 'لم يُرفع فيديو جولة لهذا المنزل التجريبي. يمكن للمالكين إضافة فيديو مع إعلان جديد.',
+        'Video analysis': 'تحليل الفيديو', 'A walkthrough video must be uploaded before analysis is available.': 'يجب رفع فيديو جولة قبل أن يتوفر التحليل.',
+        'Your landlord': 'مالك العقار', 'Discuss the home, agreement and handover arrangements.': 'ناقش المنزل والاتفاقية وترتيبات التسليم.',
+        Reviews: 'التقييمات', '5 · Excellent': '5 · ممتاز', '4 · Good': '4 · جيد', '3 · Average': '3 · متوسط', '2 · Fair': '2 · مقبول', '1 · Poor': '1 · ضعيف',
+        'Your experience': 'تجربتك', 'Add review': 'أضف تقييمًا', 'Report a concern': 'أبلغ عن مشكلة', Reason: 'السبب', 'Misleading photos': 'صور مضللة',
+        'Incorrect details': 'تفاصيل غير صحيحة', 'Other concern': 'مشكلة أخرى', Details: 'التفاصيل', 'Submit report': 'إرسال البلاغ', 'Request to rent ↗': 'اطلب الاستئجار ↖',
+        'Suspicious pricing': 'سعر مريب', 'Your rating': 'تقييمك',
+        Maintenance: 'الصيانة', Limitations: 'القيود', 'Sample rent range (listing data)': 'نطاق الإيجار التقريبي (من بيانات الإعلان)',
+        'Rule-based listing risk': 'مخاطر الإعلان (حسب القواعد)', 'AI generated observations': 'ملاحظات مولّدة بالذكاء الاصطناعي',
+        'Review against the video and an in-person inspection.': 'راجعها مع الفيديو ومعاينة شخصية.', 'No video content was analyzed.': 'لم يُحلَّل أي محتوى فيديو.',
+        '✳ AI · Analyze property video': '✳ ذكاء اصطناعي · حلّل فيديو العقار', '✳ AI · Analyzing video…': '✳ ذكاء اصطناعي · جارٍ تحليل الفيديو…',
+        '✳ AI · Preparing demo report…': '✳ ذكاء اصطناعي · جارٍ تجهيز التقرير التجريبي…', '✳ AI · Analyze again': '✳ ذكاء اصطناعي · حلّل مجددًا', '✳ AI · Retry analysis': '✳ ذكاء اصطناعي · أعد المحاولة',
+        'Request a report about the uploaded walkthrough.': 'اطلب تقريرًا عن فيديو الجولة المرفوع.', '✳ AI market advice': '✳ ذكاء اصطناعي · نصيحة السوق',
+        'Listing owner': 'مالك الإعلان', 'Owner identity shown on the tenant-facing listing.': 'هوية المالك كما تظهر للمستأجرين في الإعلان.',
+        'Review this listing': 'مراجعة هذا الإعلان', Administration: 'الإدارة', 'Asking rent': 'الإيجار المطلوب', 'Listing risk': 'مخاطر الإعلان',
+        'MOVE-IN COMPLETE': 'اكتمل الانتقال', 'Welcome home.': 'أهلًا بك في بيتك.', 'Keys received. Settle in and enjoy your next chapter.': 'تم استلام المفاتيح. استقر واستمتع بفصلك الجديد.',
+        'YOUR NEXT SPACE': 'مساحتك القادمة', 'Ready to share another home?': 'جاهز لعرض منزل آخر؟',
+        'Create a clear property listing, reach housing seekers and manage every request from one place.': 'أنشئ إعلان عقار واضحًا، وصل إلى الباحثين عن سكن، وأدر كل الطلبات من مكان واحد.',
+        'Pay JD 5 & publish offer': 'ادفع 5 د.أ وانشر العرض', 'No offers yet.': 'لا توجد عروض بعد.', 'No matching offers': 'لا توجد عروض مطابقة',
+        'Try another area or room type. Only published offers within an active rental appear here.': 'جرّب منطقة أو نوع غرفة آخر. تظهر هنا فقط العروض المنشورة ضمن إيجار نشط.',
+        Map: 'الخريطة', 'Zoom in': 'تكبير', 'Zoom out': 'تصغير', 'Toggle attribution': 'إظهار/إخفاء المصدر', 'Previous property': 'العقار السابق', 'Next property': 'العقار التالي', 'Data from': 'البيانات من'
+    });
     const statusWords = { published: 'منشور', archived: 'مؤرشف', pending: 'قيد الانتظار', approved: 'تمت الموافقة', deleted: 'محذوف', submitted: 'مُرسل', inspection: 'الفحص', agreement: 'الاتفاقية', payment: 'الدفع', confirmed: 'مؤكد' };
     const patterns = [
         [/^JD ([\d.,]+)$/, (_, n) => jd(n)],
@@ -569,6 +597,7 @@
             const tail = areas ? 'المناطق المفضلة: ' + areas[1].split(', ').map((a) => phrases[a] || a).join('، ') + '.' : 'اختر مناطقك المفضلة لتحسين ملفك.';
             return (kinds[h] || h) + ' ' + (fur[f] || f) + ' قرب ' + (phrases[d] || d) + '، بروتين ' + (sleep[sl] || sl) + ' وأجواء ' + noise[n] + '. ' + tail;
         }],
+        [/^(.+) \((tenant|landlord)\): Accepted ✓$/, (_, name, role) => name + ' (' + (role === 'tenant' ? 'مستأجر' : 'مالك') + '): مقبول ✓'],
         [/^Rental request (\w+)$/, null]
     ].filter(([, replace]) => replace);
     window.CampusArabic = Object.freeze({ phrases, patterns });

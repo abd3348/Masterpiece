@@ -1520,3 +1520,19 @@ body > footer {
         transform: none;
     }
 }
+
+/* Video analysis rows: keep the label readable and let long AI text wrap beside it (LTR and RTL). */
+#video-analysis-result .report-row {
+    align-items: baseline;
+}
+#video-analysis-result .report-row > span:first-child {
+    flex: 0 0 auto;
+    max-width: 38%;
+}
+#video-analysis-result .report-row > span:last-child,
+#video-analysis-result .report-row > strong {
+    flex: 1 1 0;
+    min-width: 0;
+    text-align: end;
+    overflow-wrap: anywhere;
+}
