@@ -17,6 +17,8 @@ Campus Mate is a smart housing platform for life in Jordan. It brings three serv
 | --- | --- |
 | 🧩 **Wireframes (Figma)** | [Campus Mate — Wireframes](https://www.figma.com/design/ih8FDExi1Tuw758k9E5kKw/Campus-Mate-%E2%80%94-Wireframes) |
 | 🎨 **Mockup / UI design (Figma)** | [Campus Mate — Design](https://www.figma.com/design/IR0uIoDe9WrSUyb7MlR8al/Campus-Mate-%E2%80%94-Design) |
+| 📊 **Presentation** | [View as PDF](CampusMate_Presentation.pdf) · [Google Slides](https://docs.google.com/presentation/d/1Vp82cWAGtTvwR85q16ficHOhnQH2uJzH/edit) · [PowerPoint file](CampusMate_Presentation.pptx) |
+| 📄 **Project documentation** | [View as PDF](Campus_Mate_Project_Documentation_2026-12-13.pdf) · [Google Docs](https://docs.google.com/document/d/1EHCzZ4Pd_hgjwVPhYK8UVwYpcRqvj_Iz/edit) · [Word file](Campus_Mate_Project_Documentation_2026-12-13.docx) |
 | 💻 **Source code (GitHub)** | [github.com/abd3348/Masterpiece](https://github.com/abd3348/Masterpiece) |
 
 ---
@@ -25,9 +27,9 @@ Campus Mate is a smart housing platform for life in Jordan. It brings three serv
 
 | Landing page | Tenant dashboard |
 | --- | --- |
-| ![Landing page](Figma/imports/reference/guest-home.png) | ![Tenant dashboard](Figma/imports/reference/tenant-home.png) |
+| ![Landing page](final%20project/Figma/imports/reference/guest-home.png) | ![Tenant dashboard](final%20project/Figma/imports/reference/tenant-home.png) |
 | **Rental agreement** | **Active rental** |
-| ![Rental agreement](Figma/imports/reference/agreement.png) | ![Active rental](Figma/imports/reference/active-rental.png) |
+| ![Rental agreement](final%20project/Figma/imports/reference/agreement.png) | ![Active rental](final%20project/Figma/imports/reference/active-rental.png) |
 
 ---
 
@@ -165,9 +167,9 @@ flowchart LR
 | Billing (5) | ListingFees, FeeCampaigns, StripeCheckoutAttempts, JoPaccAttempts, PaymentEvents |
 | Moderation (2) | Reports, ModerationHistory |
 
-- Interactive database documentation: [docs/database/database.html](docs/database/database.html)
-- Schema script for reference: [database/MasterDB-current-schema.sql](database/MasterDB-current-schema.sql)
-- Migrations guide: [docs/DATABASE_MIGRATIONS.md](docs/DATABASE_MIGRATIONS.md)
+- Interactive database documentation: [docs/database/database.html](final%20project/docs/database/database.html)
+- Schema script for reference: [database/MasterDB-current-schema.sql](final%20project/database/MasterDB-current-schema.sql)
+- Migrations guide: [docs/DATABASE_MIGRATIONS.md](final%20project/docs/DATABASE_MIGRATIONS.md)
 
 ---
 
@@ -208,7 +210,7 @@ Figma/                Figma capture plugin and reference screenshots
 
 ```powershell
 git clone https://github.com/abd3348/Masterpiece.git
-cd Masterpiece
+cd "Masterpiece/final project"
 ```
 
 ### 2. Configure the database
@@ -249,8 +251,8 @@ ollama pull gemma3:4b
 python -m pip install --target backend/App_Data/face-python -r backend/Infrastructure/face-requirements.txt
 ```
 
-- Stripe test keys and webhook: [docs/STRIPE_SETUP.md](docs/STRIPE_SETUP.md)
-- Stripe and CliQ test payments: [docs/PAYMENT_METHODS.md](docs/PAYMENT_METHODS.md)
+- Stripe test keys and webhook: [docs/STRIPE_SETUP.md](final%20project/docs/STRIPE_SETUP.md)
+- Stripe and CliQ test payments: [docs/PAYMENT_METHODS.md](final%20project/docs/PAYMENT_METHODS.md)
 
 ### Development accounts
 
@@ -285,13 +287,13 @@ Integration tests use the real SQL database and create their own test accounts a
 
 ## Documentation
 
-- [Backend: running, services and accounts](backend/README.md)
-- [Shared rental workflow and admin review](docs/SHARED_RENTAL_WORKFLOW.md)
-- [Database migrations](docs/DATABASE_MIGRATIONS.md)
-- [Payment methods (Stripe & CliQ)](docs/PAYMENT_METHODS.md)
-- [Project structure](docs/PROJECT_STRUCTURE.md)
-- [MVC refactor and test results](docs/MVC_REFACTOR.md)
-- [Functional test audit](docs/TEST_AUDIT_2026-11-06.md)
+- [Backend: running, services and accounts](final%20project/backend/README.md)
+- [Shared rental workflow and admin review](final%20project/docs/SHARED_RENTAL_WORKFLOW.md)
+- [Database migrations](final%20project/docs/DATABASE_MIGRATIONS.md)
+- [Payment methods (Stripe & CliQ)](final%20project/docs/PAYMENT_METHODS.md)
+- [Project structure](final%20project/docs/PROJECT_STRUCTURE.md)
+- [MVC refactor and test results](final%20project/docs/MVC_REFACTOR.md)
+- [Functional test audit](final%20project/docs/TEST_AUDIT_2026-11-06.md)
 
 ## Current limitations
 
