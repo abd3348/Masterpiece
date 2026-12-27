@@ -1,0 +1,13 @@
+Asset: assets/videos/hero-zoom-aerial.mp4
+Source: Pexels — "Drone Footage Of City Buildings Roof Top"
+https://www.pexels.com/video/drone-footage-of-city-buildings-roof-top-5667291/
+Author: Taryn Elliott
+License: Pexels License (free for commercial use, no attribution required)
+https://www.pexels.com/license/
+
+Changes made: downscaled to 960px wide, blurred (ffmpeg gblur sigma=14) and
+re-encoded with every frame as a keyframe (-g 1) so the hero can scrub
+video.currentTime smoothly against scroll position (see .key-backdrop /
+paintKey() in js/public/index.js). Audio stream removed. The heavy blur is
+intentional — it reads as ambient aerial motion rather than a specific city,
+consistent with the generic "descent" feel rather than a literal Amman shot.

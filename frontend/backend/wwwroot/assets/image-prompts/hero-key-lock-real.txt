@@ -1,0 +1,12 @@
+Asset: assets/images/hero-key-lock-real.jpg
+Source: Pexels — "Keys inserted in the Lock of a Door"
+https://www.pexels.com/photo/keys-inserted-in-the-lock-of-a-door-7641991/
+Photographer: Ron Lach (credited on Pexels as "a darmel")
+License: Pexels License (free for commercial use, no attribution required)
+https://www.pexels.com/license/
+
+Changes made: cropped to the deadbolt cylinder and keys (cutting most of the
+lever handle above it), resized to 728x900 for web delivery. No blur or color
+grading applied — a real macro photo of a modern chrome deadbolt with keys,
+used because hand-drawn SVG illustration could not read as a convincing
+realistic key/lock no matter how it was shaded.

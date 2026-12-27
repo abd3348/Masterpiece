@@ -1,0 +1,10 @@
+Asset: assets/images/hero-amman-dusk.jpg
+Source: Wikimedia Commons — "Dusk- Amman Cityscape.jpg"
+https://commons.wikimedia.org/wiki/File:Dusk-_Amman_Cityscape.jpg
+Author: andryn2006 (Andrew Moore), via Flickr
+License: CC BY-SA 2.0 — https://creativecommons.org/licenses/by-sa/2.0/
+
+Changes made: cropped to a portrait region of the original hillside photo,
+downscaled for web delivery. The website applies a heavy blur and a green/gold
+duotone tint via CSS (see .key-stage::before in css/public/index.css); the
+stored file itself is only cropped and resized, not blurred or recolored.
